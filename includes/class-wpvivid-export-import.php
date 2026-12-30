@@ -3453,7 +3453,7 @@ class WPvivid_Export_Import
 
     function wpvivid_write_upload_log($message, $id = ''){
         if($id === ''){
-            $id=uniqid('wpvivid-');
+            $id=bekapych_new_id();
         }
         global $wpvivid_plugin;
         $wpvivid_plugin->upload_log=new WPvivid_Log();
@@ -3708,7 +3708,7 @@ class WPvivid_Export_Import
             $wpvivid_plugin->wpvivid_log =
                 new WPvivid_Log();
 
-            $id = uniqid('wpvivid-');
+            $id = bekapych_new_id();
 
             $wpvivid_plugin->wpvivid_log->CreateLogFile(
                 $id . '_scan',
@@ -3873,7 +3873,7 @@ class WPvivid_Export_Import
                 $ret['error'] = 'type: '. $error['type'] . ', ' . $error['message'] . ' file:' . $error['file'] . ' line:' . $error['line'];
                 error_log($ret['error']);
             }
-            $id = uniqid('wpvivid-');
+            $id = bekapych_new_id();
             $log_file_name = $id . '_import';
             $log = new WPvivid_Log();
             $log->CreateLogFile($log_file_name, 'no_folder', 'import');
@@ -4072,13 +4072,13 @@ class WPvivid_Export_Import
             }
             else
             {
-                $id=uniqid('wpvivid-');
+                $id=bekapych_new_id();
                 return $id;
             }
         }
         else
         {
-            $id=uniqid('wpvivid-');
+            $id=bekapych_new_id();
             return $id;
         }
     }

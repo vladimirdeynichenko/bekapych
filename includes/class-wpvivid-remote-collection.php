@@ -76,7 +76,7 @@ class WPvivid_Remote_collection
                 $ret['result']=WPVIVID_SUCCESS;
             }
             else {
-                $id = uniqid('wpvivid-');
+                $id = bekapych_new_id();
                 $log_file_name = $id . '_add_remote';
                 $log = new WPvivid_Log();
                 $log->CreateLogFile($log_file_name, 'no_folder', 'Add Remote Test Connection');

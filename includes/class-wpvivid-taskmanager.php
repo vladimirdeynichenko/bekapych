@@ -32,7 +32,7 @@ class WPvivid_taskmanager
 
     public static function new_backup_task($option,$type,$action='backup')
     {
-        $id=uniqid('wpvivid-');
+        $id=bekapych_new_id();
         $task['id']=$id;
         $task['action']=$action;
         $task['type']=$type;
@@ -85,7 +85,7 @@ class WPvivid_taskmanager
 
     public static function new_upload_task($option,$type)
     {
-        $id=uniqid('wpvivid-');
+        $id=bekapych_new_id();
         $task['id']=$id;
         $task['action']='upload';
         $task['type']='Manual';

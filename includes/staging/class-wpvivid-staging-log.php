@@ -219,7 +219,7 @@ class WPvivid_Staging_error_log_free
                 @fclose($tempfile);
             }
         }
-        $id = uniqid('wpvivid-');
+        $id = bekapych_new_id();
         $file=$id.'_restore_log.txt';
         if(file_exists($dir.DIRECTORY_SEPARATOR.'error'.DIRECTORY_SEPARATOR.$file))
         {

@@ -801,7 +801,7 @@ class WPvivid_Exporter_task
 
     public function new_backup_task($options)
     {
-        $id=uniqid('wpvivid-');
+        $id=bekapych_new_id();
         $this->task=array();
         $this->task['id']=$id;
 

@@ -152,7 +152,7 @@ class WPvivid_downloader
                 WPvivid_error_log::create_error_log($wpvivid_plugin->wpvivid_download_log->log_file);
             }
             else {
-                $id = uniqid('wpvivid-');
+                $id = bekapych_new_id();
                 $log_file_name = $id . '_download';
                 $log = new WPvivid_Log();
                 $log->CreateLogFile($log_file_name, 'no_folder', 'download');

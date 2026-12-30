@@ -593,7 +593,7 @@ class WPvivid
             $ret['result']='failed';
             $message = 'An exception has occurred. class:'.get_class($error).';msg:'.$error->getMessage().';code:'.$error->getCode().';line:'.$error->getLine().';in_file:'.$error->getFile().';';
             $ret['error'] = $message;
-            $id=uniqid('wpvivid-');
+            $id=bekapych_new_id();
             $log_file_name=$id.'_backup';
 
             if(!class_exists('WPvivid_Log'))
@@ -628,7 +628,7 @@ class WPvivid
                 $ret['error'] = 'type: '. $error['type'] . ', ' . $error['message'] . ' file:' . $error['file'] . ' line:' . $error['line'];
                 error_log($ret['error']);
             }
-            $id = uniqid('wpvivid-');
+            $id = bekapych_new_id();
             $log_file_name = $id . '_backup';
             if(!class_exists('WPvivid_Log'))
             {
@@ -1061,7 +1061,7 @@ class WPvivid
             $ret['result']='failed';
             $message = 'An exception has occurred. class:'.get_class($error).';msg:'.$error->getMessage().';code:'.$error->getCode().';line:'.$error->getLine().';in_file:'.$error->getFile().';';
             $ret['error'] = $message;
-            $id=uniqid('wpvivid-');
+            $id=bekapych_new_id();
             $log_file_name=$id.'_backup';
             if(!class_exists('WPvivid_Log'))
             {
@@ -2810,7 +2810,7 @@ class WPvivid
         }
         $this->end_shutdown_function=false;
         register_shutdown_function(array($this,'deal_prepare_download_shutdown_error'));
-        $id=uniqid('wpvivid-');
+        $id=bekapych_new_id();
         $log_file_name=$id.'_download';
         $this->wpvivid_download_log->OpenLogFile($log_file_name);
         $this->wpvivid_download_log->WriteLog('Prepare download backup.','notice');
@@ -2841,7 +2841,7 @@ class WPvivid
                 WPvivid_error_log::create_error_log($this->wpvivid_download_log->log_file);
             }
             else {
-                $id = uniqid('wpvivid-');
+                $id = bekapych_new_id();
                 $log_file_name = $id . '_download';
                 if(!class_exists('WPvivid_Log'))
                 {
@@ -2981,7 +2981,7 @@ class WPvivid
                 WPvivid_error_log::create_error_log($this->wpvivid_download_log->log_file);
             }
             else {
-                $id = uniqid('wpvivid-');
+                $id = bekapych_new_id();
                 $log_file_name = $id . '_download';
                 if(!class_exists('WPvivid_Log'))
                 {
@@ -4198,7 +4198,7 @@ class WPvivid
 
     public function wpvivid_handle_remote_storage_error($error_message, $error_type)
     {
-        $id = uniqid('wpvivid-');
+        $id = bekapych_new_id();
         $log_file_name = $id . '_add_remote';
         $log = new WPvivid_Log();
         $log->CreateLogFile($log_file_name, 'no_folder', 'Add Remote Test Connection');

@@ -186,7 +186,7 @@ class WPvivid_Backup_2
             $ret['result']='failed';
             $message = 'An exception has occurred. class:'.get_class($error).';msg:'.$error->getMessage().';code:'.$error->getCode().';line:'.$error->getLine().';in_file:'.$error->getFile().';';
             $ret['error'] = $message;
-            $id=uniqid('wpvivid-');
+            $id=bekapych_new_id();
             $log_file_name=$id.'_backup';
             $log=new WPvivid_Log();
             $log->CreateLogFile($log_file_name,'no_folder','backup');
@@ -381,7 +381,7 @@ class WPvivid_Backup_2
         update_option('wpvivid_schedule_error',array('time'=>time(),'error'=>$error),'no');
 
         $log=new WPvivid_Log();
-        $log->CreateLogFile(uniqid('wpvivid-').'_backup','no_folder','backup');
+        $log->CreateLogFile(bekapych_new_id().'_backup','no_folder','backup');
         $log->WriteLog('Scheduled backup was not started: '.$error,'error');
         $log->CloseFile();
         WPvivid_error_log::create_error_log($log->log_file);

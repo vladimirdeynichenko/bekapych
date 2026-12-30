@@ -7,7 +7,7 @@
  * @wordpress-plugin
  * Plugin Name:       Бэкапыч
  * Description:       Резервное копирование, восстановление и перенос сайтов WordPress, расписание копий и отправка в удалённые хранилища.
- * Version:           1.1.3
+ * Version:           1.1.4
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Update URI:        https://github.com/vladimirdeynichenko/bekapych
@@ -79,6 +79,12 @@ add_filter('wpvivid_get_admin_menus', function ($menus) {
 
 // Номер берётся из заголовка файла: при выпуске он меняется в одном месте
 define( 'BCS_WPVIVID_FORK_VERSION', get_file_data(__FILE__, array('version' => 'Version'))['version'] );
+// Номер копии или журнала, он же часть имени файла. Угадать нельзя: папка с копиями на nginx бывает открыта.
+// Вид прежний, 13 знаков 0-9a-f, поэтому старые копии и новые разбираются одинаково
+function bekapych_new_id()
+{
+    return 'wpvivid-' . substr(bin2hex(random_bytes(7)), 0, 13);
+}
 define( 'WPVIVID_PLUGIN_VERSION', '0.9.139' );
 //
 define('WPVIVID_RESTORE_INIT','init');

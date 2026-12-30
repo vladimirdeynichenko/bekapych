@@ -54,7 +54,7 @@ class WPvivid_error_log
                 @fclose($tempfile);
             }
         }
-        $id = uniqid('wpvivid-');
+        $id = bekapych_new_id();
         $file=$id.'_restore_log.txt';
         if(file_exists($dir.DIRECTORY_SEPARATOR.'error'.DIRECTORY_SEPARATOR.$file))
         {

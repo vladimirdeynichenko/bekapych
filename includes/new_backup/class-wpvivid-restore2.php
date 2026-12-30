@@ -361,7 +361,7 @@ class WPvivid_Restore_2
         $restore_task['do_sub_task']=false;
         $restore_task['restore_detail_options']=$this->get_default_restore_options($restore_options['restore_detail_options']);
 
-        $id=uniqid('wpvivid-');
+        $id=bekapych_new_id();
         $log_file_name=$id.'_restore_log.txt';
         $this->log=new WPvivid_Log();
         $log_file=$this->log->GetSaveLogFolder().$log_file_name;

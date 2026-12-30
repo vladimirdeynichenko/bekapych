@@ -37,7 +37,7 @@ class WPvivid_Staging_Task
 
     public function create_new_task()
     {
-        $task_id=uniqid('wpvivid-');
+        $task_id=bekapych_new_id();
 
         $task['id']=$task_id;
 

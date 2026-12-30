@@ -131,7 +131,7 @@ class WPvivid_Backup_Task
 
     public function new_backup_task($options,$type,$action='backup')
     {
-        $id=uniqid('wpvivid-');
+        $id=bekapych_new_id();
         $this->task=false;
         $this->task['id']=$id;
         $this->task['action']=$action;

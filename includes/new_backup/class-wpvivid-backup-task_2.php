@@ -40,8 +40,7 @@ class WPvivid_Backup_Task_2
 
     public function get_new_id()
     {
-        // Имя архива нельзя угадать: вид прежний, 13 знаков 0-9a-f.
-        return 'wpvivid-'.substr(bin2hex(random_bytes(7)),0,13);
+        return bekapych_new_id();
     }
 
     public static function validate_backup_type($options)
