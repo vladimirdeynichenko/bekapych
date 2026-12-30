@@ -1,0 +1,3343 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru_RU\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+msgid "Multisite support is under development. Network backup and restore have not been verified."
+msgstr "Поддержка Multisite находится в разработке. Резервное копирование и восстановление сети ещё не подтверждены."
+
+msgid "Backup files may be accessible directly over the web. Check that the web server blocks public access to backup and log directories; an .htaccess file alone does not guarantee protection."
+msgstr "Файлы резервных копий могут быть доступны напрямую через интернет. Убедитесь, что веб-сервер запрещает публичный доступ к каталогам копий и журналов: один файл .htaccess не гарантирует защиту."
+
+msgid "Restore cannot be finished because its tasks are incomplete or failed."
+msgstr "Не удалось завершить восстановление: его задачи не завершены или завершились с ошибкой."
+
+msgid "Database restore could not be completed. The network may be partially restored; inspect the restore log and recover from a verified backup."
+msgstr "Не удалось завершить восстановление базы данных. Сеть может быть восстановлена частично; проверьте журнал восстановления и восстановите данные из проверенной резервной копии."
+
+msgid "Restore status could not be confirmed. Check the restore log and network before retrying."
+msgstr "Не удалось подтвердить результат восстановления. Перед повторной попыткой проверьте журнал восстановления и состояние сети."
+
+msgid "Test connection"
+msgstr "Проверить подключение"
+
+msgid "S3 connection test write failed"
+msgstr "Не удалось записать тестовый объект S3"
+
+msgid "S3 connection test delete failed; the test object may remain"
+msgstr "Не удалось удалить тестовый объект S3; объект может остаться в хранилище"
+
+msgid "Testing saved connection…"
+msgstr "Проверка сохранённого подключения…"
+
+msgid "Write, read and delete succeeded."
+msgstr "Запись, чтение и удаление выполнены успешно."
+
+msgid "Connection test failed."
+msgstr "Проверка подключения не удалась."
+
+msgid "Warning: a test object may remain in the configured bucket and path. Search for this marker and remove it manually if present:"
+msgstr "Предупреждение: в указанном бакете и пути мог остаться тестовый объект. Найдите объект по этому маркеру и удалите его вручную, если он существует:"
+
+msgid "Warning: the test may still be running or a test object may remain in the configured bucket and path. Check for objects starting with .wpvivid-test- before retrying."
+msgstr "Предупреждение: проверка ещё может выполняться, либо в указанном бакете и пути мог остаться тестовый объект. Перед повторной попыткой проверьте наличие объектов с именами, начинающимися с .wpvivid-test-."
+
+msgid "Snapshots"
+msgstr "Снимки базы данных"
+
+msgid "Create snapshots of the website database and restore the database from a snapshot."
+msgstr "Создавайте снимки базы данных сайта и восстанавливайте базу данных из снимка."
+
+msgid "Local Time:"
+msgstr "Местное время:"
+
+msgid "Clicking the date and time will redirect you to the WordPress General Settings page where you can change your timezone settings."
+msgstr "Нажмите на дату и время, чтобы перейти к общим настройкам WordPress и изменить часовой пояс."
+
+msgid "%s%% completed"
+msgstr "Выполнено: %s%%"
+
+msgid "Action:"
+msgstr "Действие:"
+
+msgid "Create a snapshot"
+msgstr "Создать снимок"
+
+msgid "Comment the snapshot"
+msgstr "Комментарий к снимку"
+
+msgid "(optional):"
+msgstr "(необязательно):"
+
+msgid "e.g. mysnapshot"
+msgstr "Например, мой снимок"
+
+msgid "Creating the snapshot."
+msgstr "Создание снимка."
+
+msgid "Restoring the snapshot."
+msgstr "Восстанавливаем снимок."
+
+msgid "Creating a snapshot completed successfully."
+msgstr "Снимок создан."
+
+msgid "Creating the snapshot timed out."
+msgstr "Создание снимка не уложилось в отведённое время."
+
+msgid "Are you sure you want to restore this snapshot?"
+msgstr "Восстановить базу данных из этого снимка?"
+
+msgid "Restoring the snapshot completed successfully."
+msgstr "Восстановление из снимка успешно завершено."
+
+msgid "Are you sure you want to delete this snapshot?"
+msgstr "Удалить этот снимок?"
+
+msgid "The snapshot has been deleted successfully."
+msgstr "Снимок успешно удалён."
+
+msgid "Deleting the snapshot(s) failed."
+msgstr "Не удалось удалить снимки."
+
+msgid "Are you sure to delete the selected snapshots? These snapshots will be deleted permanently."
+msgstr "Удалить выбранные снимки? Они будут удалены безвозвратно."
+
+msgid "Retrieving the snapshot list failed."
+msgstr "Не удалось получить список снимков."
+
+msgid "Snapshot Retention"
+msgstr "Хранение снимков"
+
+msgid "Up to"
+msgstr "Хранить не более"
+
+msgid "snapshots retained"
+msgstr "снимков"
+
+msgid "It is not recommended to create too many snapshots."
+msgstr "Не рекомендуется создавать слишком много снимков."
+
+msgid "Enable Quick Snapshot"
+msgstr "Включить быстрое создание снимков"
+
+msgid "Show a menu in top admin bar for quickly creating a snapshot."
+msgstr "Показывать в верхней панели администратора меню для быстрого создания снимка."
+
+msgid "An error occurred when changing snapshot settings. The request may not have reached the server, or the server may not be responding. Please try again later."
+msgstr "При изменении настроек снимков произошла ошибка. Возможно, запрос не дошёл до сервера или сервер не отвечает. Повторите попытку позже."
+
+msgid "cb"
+msgstr "Выбор"
+
+msgid "Time"
+msgstr "Время"
+
+msgid "Type"
+msgstr "Тип"
+
+msgid "Prefix"
+msgstr "Префикс"
+
+msgid "Comment"
+msgstr "Комментарий"
+
+msgid "Merge"
+msgstr "Объединить"
+
+msgid "Delete the selected snapshots"
+msgstr "Удалить выбранные снимки"
+
+msgid "Directory to Install the Staging Site"
+msgstr "Каталог для установки тестового сайта"
+
+msgid "We detected that your web server is Nginx, please add specific rewrite rules to the Nginx config file for the staging site working properly."
+msgstr "Обнаружен веб-сервер Nginx. Для корректной работы тестового сайта добавьте соответствующие правила rewrite в конфигурацию Nginx."
+
+msgid "website root"
+msgstr "Корневой каталог сайта"
+
+msgid "subdomain(pro feature)"
+msgstr "Поддомен (функция Pro)"
+
+msgid "Custom directory"
+msgstr "Другой каталог"
+
+msgid "Choose Database to Install the Staging Site"
+msgstr "Выберите базу данных для установки тестового сайта"
+
+msgid "Install the staging site to the live site's database (Easy setup)"
+msgstr "Установить тестовый сайт в базу данных основного сайта (простая настройка)"
+
+msgid "Install the staging site to a separate database (Expert setup)"
+msgstr "Установить тестовый сайт в отдельную базу данных (для опытных пользователей)"
+
+msgid "Choose What to Copy to The Staging Site"
+msgstr "Выберите данные для копирования на тестовый сайт"
+
+msgid "Create Now"
+msgstr "Создать"
+
+msgid "Note: Please don't refresh the page while creating a staging site."
+msgstr "Примечание: не обновляйте страницу во время создания тестового сайта."
+
+msgid "Tips: Please temporarily deactivate all cache, firewall and redirect plugins before creating a staging site to rule out possibilities of unknown failures."
+msgstr "Совет: перед созданием тестового сайта временно отключите плагины кэширования, межсетевого экрана и перенаправлений, чтобы исключить возможные ошибки."
+
+msgid "Click to start creating a staging site."
+msgstr "Нажмите, чтобы начать создание тестового сайта."
+
+msgid "Create A Fresh WP Site"
+msgstr "Создать новый сайт WordPress"
+
+msgid "Click to start creating a fresh WP install."
+msgstr "Нажмите, чтобы начать новую установку WordPress."
+
+msgid "Copy the Fresh Install to Live(pro feature)"
+msgstr "Скопировать новую установку на основной сайт (функция Pro)"
+
+msgid "Update the Fresh Install(pro feature)"
+msgstr "Обновить новую установку (функция Pro)"
+
+msgid "Copy the Staging Site to Live(pro feature)"
+msgstr "Скопировать тестовый сайт на основной (функция Pro)"
+
+msgid "Update the Staging Site(pro feature)"
+msgstr "Обновить тестовый сайт (функция Pro)"
+
+msgid "The staging site is not fully created yet due to an interruption. Click the Resume button to continue the creation."
+msgstr "Создание тестового сайта было прервано. Нажмите «Возобновить», чтобы продолжить."
+
+msgid "An inconsistency was detected between the site url, home url of the database and the actual website url. This can cause inappropriate staging site url issues. Please change the site url and home url in the Options table of the database to the actual url of your website. For example, if the site url and home url of the database is http://test.com, but the actual url of your website is https://test.com. You’ll need to change the http to https."
+msgstr "Адреса site url и home url в базе данных не совпадают с фактическим адресом сайта. Это может привести к ошибкам в адресе тестового сайта. Измените site url и home url в таблице Options базы данных на фактический адрес сайта. Например, если в базе указан http://test.com, а фактический адрес — https://test.com, замените http на https."
+
+msgid "We detected that the login url of your live site is not the default '/wp-login.php'."
+msgstr "Обнаружено, что адрес входа на основной сайт отличается от стандартного '/wp-login.php'."
+
+msgid "Staging Sites"
+msgstr "Тестовые сайты"
+
+msgid "Create A Fresh WP Install"
+msgstr "Создать новую установку WordPress"
+
+msgid "The current version does not support custom uploads directory"
+msgstr "Текущая версия не поддерживает нестандартный каталог загрузок"
+
+msgid "Ready to scan"
+msgstr "Готово к сканированию"
+
+msgid "Last Scan: Unused media file(s) found: %s."
+msgstr "Последнее сканирование: найдено неиспользуемых медиафайлов: %s."
+
+msgid "Total size: %s."
+msgstr "Общий размер: %s."
+
+msgid "posts"
+msgstr "записей"
+
+msgid "pages"
+msgstr "страниц"
+
+msgid "Export %s of all categories or a specific category."
+msgstr "Экспорт %s из всех рубрик или из выбранной рубрики."
+
+msgid "Export %s of all authors or a specific author."
+msgstr "Экспорт %s всех авторов или выбранного автора."
+
+msgid "Export %s published after this date."
+msgstr "Экспорт %s, опубликованных после этой даты."
+
+msgid "Export %s published before this date."
+msgstr "Экспорт %s, опубликованных до этой даты."
+
+msgid "Search for %s according to the above rules."
+msgstr "Поиск %s по указанным выше условиям."
+
+msgid "Export post type:"
+msgstr "Тип экспортируемых записей:"
+
+msgid "Selected post(s):"
+msgstr "Выбрано записей:"
+
+msgid "The export task is completed and the automatic download starts. If the automatic download didn't run, please click %s to download."
+msgstr "Экспорт завершён, начинается автоматическая загрузка. Если загрузка не началась, нажмите %s."
+
+msgid "here"
+msgstr "здесь"
+
+msgid "The count of exported %1$s: %2$s."
+msgstr "Количество экспортированных %1$s: %2$s."
+
+msgid "File name: %s."
+msgstr "Имя файла: %s."
+
+msgid "File size: %s."
+msgstr "Размер файла: %s."
+
+msgid "Yandex Disk token (experimental)"
+msgstr "Токен Яндекс Диска (экспериментальная функция)"
+
+msgid "Stores an encrypted token only. No storage is registered and backups are not enabled or tested. Changing WordPress salts may make the token unreadable."
+msgstr "Сохраняется только зашифрованный токен. Хранилище не регистрируется, резервное копирование не включается и не проверяется. Изменение секретных ключей WordPress может сделать токен нечитаемым."
+
+msgid "Token protection depends on the secrecy of WordPress salts. Check that the secret keys in wp-config.php are unique; protect the database and configuration. Migration requires the original keys."
+msgstr "Защита токена зависит от секретности ключей и солей WordPress. Проверьте уникальность секретных ключей в wp-config.php; защищайте базу данных и конфигурацию. При переносе нужны прежние ключи."
+
+msgid "Disabling or discarding the token does not revoke OAuth access at Yandex. Token data may remain in database backups or copies."
+msgstr "Отключение или удаление токена не отзывает доступ OAuth в Яндексе. Данные токена могут остаться в резервных или иных копиях базы данных."
+
+msgid "A check already in progress may use the old token if it is changed concurrently."
+msgstr "Если токен изменить во время проверки, уже выполняющаяся проверка может использовать старый токен."
+
+msgid "New OAuth token"
+msgstr "Новый OAuth-токен"
+
+msgid "Save or replace"
+msgstr "Сохранить или заменить"
+
+msgid "Disable"
+msgstr "Отключить"
+
+msgid "Recover with new token"
+msgstr "Восстановить с новым токеном"
+
+msgid "Discard unreadable token"
+msgstr "Удалить нечитаемый токен"
+
+msgid "Check saved token (read-only)"
+msgstr "Проверить сохранённый токен (только чтение)"
+
+msgid "Refresh status"
+msgstr "Обновить состояние"
+
+msgid "No token saved."
+msgstr "Токен не сохранён."
+
+msgid "A token is saved."
+msgstr "Токен сохранён."
+
+msgid "Token disabled."
+msgstr "Токен отключён."
+
+msgid "Token is unreadable, possibly due to changed salts or damaged data. Explicit recovery replaces or discards it."
+msgstr "Токен нечитаем, возможно, из-за изменения секретных ключей или повреждения данных. Для замены или удаления необходимо явно запустить восстановление."
+
+msgid "Token encryption is unavailable: check OpenSSL AES-256-GCM and the WordPress authentication salt. Restore the original environment before retrying."
+msgstr "Шифрование токена недоступно: проверьте поддержку OpenSSL AES-256-GCM и секретный ключ аутентификации WordPress. Перед повторной попыткой восстановите исходное окружение."
+
+msgid "Operation completed. Refresh status before another change."
+msgstr "Операция завершена. Обновите состояние перед следующим изменением."
+
+msgid "Account API is accessible. Backup and write access were not tested or enabled."
+msgstr "API аккаунта доступен. Запись и резервное копирование не проверялись и не включались."
+
+msgid "Connection check failed. Check the token and network environment."
+msgstr "Не удалось проверить подключение. Проверьте токен и сетевое окружение."
+
+msgid "The token changed concurrently. Refresh status and review before retrying."
+msgstr "Токен был изменён параллельно. Обновите и проверьте состояние перед повторной попыткой."
+
+msgid "Outcome unknown. Do not retry blindly; refresh status and investigate before acting."
+msgstr "Результат неизвестен. Не повторяйте операцию вслепую: обновите состояние и выясните причину перед дальнейшими действиями."
+
+msgid "Invalid operation or token."
+msgstr "Недопустимая операция или токен."
+
+msgid "Access denied or security token expired."
+msgstr "Доступ запрещён или срок действия защитного токена истёк."
+
+msgid "Permanently replace or discard the unreadable token?"
+msgstr "Безвозвратно заменить или удалить нечитаемый токен?"
+
+msgid "Yandex Disk OAuth diagnostic (read-only)"
+msgstr "Проверка доступа к Яндекс Диску"
+
+msgid "Checks account API access only. The token is not saved and no storage is added. Write access and backup functionality are not tested or enabled."
+msgstr "Проверяется только доступ к API аккаунта. Токен не сохраняется, хранилище не добавляется. Запись и резервное копирование не проверяются и не включаются."
+
+msgid "OAuth token"
+msgstr "OAuth-токен"
+
+msgid "Check access"
+msgstr "Проверить доступ"
+
+msgid "Checking account API access…"
+msgstr "Проверка доступа к API аккаунта…"
+
+msgid "Account API is accessible. Backup and write access were not tested."
+msgstr "API аккаунта доступен. Запись и резервное копирование не проверялись."
+
+msgid "Connection check failed."
+msgstr "Не удалось проверить подключение."
+
+msgid "Backup & Restore"
+msgstr "Резервное копирование и восстановление"
+
+msgid "Database Snapshots"
+msgstr "Снимки базы данных"
+
+msgid "Export & Import"
+msgstr "Экспорт и импорт"
+
+msgid "Image Cleaner"
+msgstr "Очистка изображений"
+
+msgid "Quick Snapshot"
+msgstr "Быстрый снимок"
+
+msgid "Schedule"
+msgstr "Расписание"
+
+msgid "Remote Storage"
+msgstr "Удалённое хранилище"
+
+msgid "Debug"
+msgstr "Диагностика"
+
+msgid "Backup Logs"
+msgstr "Журналы резервного копирования"
+
+msgid "Premium"
+msgstr "Премиум"
+
+msgid "Backup"
+msgstr "Резервное копирование"
+
+msgid "Backup Now"
+msgstr "Создать резервную копию"
+
+msgid "Back Up Manually"
+msgstr "Создать копию вручную"
+
+msgid "Backups"
+msgstr "Резервные копии"
+
+msgid "Backup Schedule"
+msgstr "Расписание резервного копирования"
+
+msgid "Backup Folder"
+msgstr "Папка резервных копий"
+
+msgid "Backup Size:"
+msgstr "Размер резервной копии:"
+
+msgid "Backup Cache Size:"
+msgstr "Размер кэша резервного копирования:"
+
+msgid "Backup compression method."
+msgstr "Метод сжатия резервной копии."
+
+msgid "Backup performance mode."
+msgstr "Режим производительности резервного копирования."
+
+msgid "Restore"
+msgstr "Восстановить"
+
+msgid "Restore completed successfully."
+msgstr "Восстановление успешно завершено."
+
+msgid "Restore failed."
+msgstr "Не удалось выполнить восстановление."
+
+msgid "Restore backup from:"
+msgstr "Восстановить резервную копию от"
+
+msgid "Restore all images"
+msgstr "Восстановить все изображения"
+
+msgid "Restore selected images"
+msgstr "Восстановить выбранные изображения"
+
+msgid "Restoring images..."
+msgstr "Возвращаем картинки…"
+
+msgid "Restore Your Site from a Backup"
+msgstr "Восстановить сайт из резервной копии"
+
+msgid "Current Version:"
+msgstr "Текущая версия:"
+
+msgid "Current Version: "
+msgstr "Текущая версия: "
+
+msgid "File Size: "
+msgstr "Размер файла: "
+
+msgid "Downloaded Size: "
+msgstr "Скачано: "
+
+msgid "Retriving (remote storage to web server)"
+msgstr "Получаем из облака на сервер"
+
+msgid "About backup download"
+msgstr "О скачивании резервной копии"
+
+msgid "->If backups are stored in remote storage, our plugin will retrieve the backup to your web server first. This may take a little time depending on the size of backup files. Please be patient. Then you can download them to your PC."
+msgstr "→ Если резервная копия находится в удалённом хранилище, плагин сначала скачает её на веб-сервер. В зависимости от размера файлов это может занять некоторое время. Затем её можно скачать на компьютер."
+
+msgid "->If backups are stored in web server, the plugin will list all relevant files immediately."
+msgstr "→ Если резервные копии находятся на веб-сервере, плагин сразу покажет все соответствующие файлы."
+
+msgid "Warning: There is no default remote storage available for the scheduled backups, please set up it first."
+msgstr "Предупреждение: для резервного копирования по расписанию не настроено удалённое хранилище по умолчанию. Сначала настройте его."
+
+msgid "Choose an export from your computer to import:"
+msgstr "Выберите файл экспорта на компьютере для импорта:"
+
+msgid "This will contain all of your posts, pages, comments, terms and images (original images, featured images and thumbnails)."
+msgstr "Файл будет содержать все записи, страницы, комментарии, термины и изображения (оригиналы, изображения записей и миниатюры)."
+
+msgid "Try to select fewer items when you are facing a shortage of server resources (typically presented as a timeout error)."
+msgstr "При нехватке ресурсов сервера (обычно это проявляется ошибкой превышения времени ожидания) попробуйте выбрать меньше элементов."
+
+msgid "The source site is using an outdated version of WPvivid. Please update the WPvivid plugin on the source site, generate a new migration key, and try again."
+msgstr "На исходном сайте используется устаревшая версия Бэкапыча. Обновите плагин на исходном сайте, создайте новый ключ переноса и повторите попытку."
+
+msgid "Use this default setting for minimal server resource usage, but expect longer backup times. Best for shared hosting or limited resources. Backups are split into 200MB chunks."
+msgstr "Режим по умолчанию минимально использует ресурсы сервера, но резервное копирование занимает больше времени. Подходит для виртуального хостинга и ограниченных ресурсов. Копии разбиваются на части по 200 МБ."
+
+msgid "This mode uses more server resources to reduce backup time, but is only recommended for dedicated servers. If backups time out or get stuck, consider Mid or Low mode. Backups are split into 4GB chunks."
+msgstr "Этот режим использует больше ресурсов сервера для ускорения резервного копирования и рекомендуется только для выделенных серверов. Если копирование зависает или превышает время ожидания, выберите средний или низкий режим. Копии разбиваются на части по 4 ГБ."
+
+msgid "This mode allows fine-tuning of backup parameters. Incorrect configuration can lead to backup failures. It is recommended to use only with specific guidance from our support team."
+msgstr "Этот режим позволяет тонко настроить параметры резервного копирования. Неверные настройки могут вызвать ошибки. Рекомендуется использовать его только по указанию службы поддержки."
+
+msgid "Back up symlink folders. Including symlink folders may cause backup/migration failure. Uncheck this option unless you know how symlink folders work."
+msgstr "Копировать папки с символическими ссылками. Их включение может привести к ошибке копирования или переноса. Отключите параметр, если не знаете, как работают символические ссылки."
+
+msgid "Merge all backup parts into single zip when a backup completes. This helps save disk spaces but can cause timeouts on restricted servers. We recommended unchecking it on servers with limited resources."
+msgstr "Объединять все части резервной копии в один ZIP-архив после завершения. Это экономит место, но может привести к превышению времени ожидания на серверах с ограниченными ресурсами. На таких серверах рекомендуется отключить параметр."
+
+msgid "When the option is checked, anyone will be able to visit the staging site without the need to login. Uncheck it to request a login to visit the staging site."
+msgstr "Если параметр включён, любой посетитель сможет открыть тестовую копию без входа. Отключите его, чтобы требовать авторизацию."
+
+msgid "This tab displays the isolated images and their locations. You can choose to restore or delete specific isolated images."
+msgstr "На этой вкладке показаны изолированные изображения и их расположение. Вы можете восстановить или удалить выбранные изображения."
+
+msgid "In the tab, you can scan your media folder (uploads) to find unused images and isolate specific or all unused images."
+msgstr "На этой вкладке можно просканировать папку медиафайлов (uploads), найти неиспользуемые изображения и изолировать выбранные или все такие изображения."
+
+msgid "With this option checked, all staging sites you have created will be retained when the plugin is deleted, just in case you still need them later. The sites will show up again after the plugin is reinstalled."
+msgstr "Если параметр включён, созданные тестовые копии сохранятся при удалении плагина и снова появятся после его переустановки."
+
+msgid "With this option checked, Pages/posts already existing will be overwritten with the updated ones in an import."
+msgstr "Если параметр включён, существующие страницы и записи при импорте будут перезаписаны обновлёнными версиями."
+
+msgid "ChangeLog"
+msgstr "История изменений"
+
+msgid "Troubleshooting"
+msgstr "Устранение неполадок"
+
+msgid "How-to"
+msgstr "Инструкции"
+
+msgid "Current Page"
+msgstr "Текущая страница"
+
+msgid "Previous page"
+msgstr "Предыдущая страница"
+
+msgid "Next page"
+msgstr "Следующая страница"
+
+msgid "First page"
+msgstr "Первая страница"
+
+msgid "Last page"
+msgstr "Последняя страница"
+
+msgid "Save Changes"
+msgstr "Сохранить"
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "Download"
+msgstr "Скачать"
+
+msgid "Upload"
+msgstr "Загрузить"
+
+msgid "File Size:"
+msgstr "Размер файла:"
+
+msgid "Total Size:"
+msgstr "Общий размер:"
+
+msgid "The log not found."
+msgstr "Журнал не найден."
+
+msgid "Unable to open the log file."
+msgstr "Не удалось открыть файл журнала."
+
+msgid "Reading the log failed. Please try again."
+msgstr "Не удалось прочитать журнал. Повторите попытку."
+
+msgid "Too many resumption attempts."
+msgstr "Слишком много попыток возобновления."
+
+msgid "A task is already running. Please wait until the running task is complete, and try again."
+msgstr "Задача уже выполняется. Дождитесь её завершения и повторите попытку."
+
+msgid "A name to help you identify the storage if you have multiple remote storage connected."
+msgstr "Название поможет отличать хранилище от других подключённых удалённых хранилищ."
+
+msgid "Set as the default remote storage."
+msgstr "Использовать как удалённое хранилище по умолчанию."
+
+msgid "Once checked, all this sites backups sent to a remote storage destination will be uploaded to this storage by default."
+msgstr "Если включено, резервные копии этого сайта будут отправляться в это удалённое хранилище по умолчанию."
+
+msgid "Click the button to save the changes."
+msgstr "Нажмите кнопку, чтобы сохранить изменения."
+
+msgid "There is no default remote storage configured. Please set it up first."
+msgstr "Удалённое хранилище по умолчанию не настроено. Сначала настройте его."
+
+msgid "The backup will be canceled after backing up the current chunk ends."
+msgstr "Резервное копирование будет отменено после обработки текущей части."
+
+msgid "Choose at least one storage location for backups."
+msgstr "Выберите хотя бы одно место хранения резервных копий."
+
+msgid "Log"
+msgstr "Журнал"
+
+msgid "Logs"
+msgstr "Журналы"
+
+msgid "Prepare to Download"
+msgstr "Подготовить к скачиванию"
+
+msgid "Prepare to download the backup"
+msgstr "Подготовить резервную копию к скачиванию"
+
+msgid "Uploaded:"
+msgstr "Загружено:"
+
+msgid "Speed:"
+msgstr "Скорость:"
+
+msgid "Network Connection:"
+msgstr "Сетевое соединение:"
+
+msgid "Progress:"
+msgstr "Прогресс:"
+
+msgid "Progress: "
+msgstr "Прогресс: "
+
+msgid "running time:"
+msgstr "время выполнения:"
+
+msgid "running time: "
+msgstr "время выполнения: "
+
+msgid "Note:"
+msgstr "Примечание:"
+
+msgid "Scanned:"
+msgstr "Просканировано:"
+
+msgid "Date"
+msgstr "Дата"
+
+msgid "Database + Files (WordPress Files)"
+msgstr "База данных и файлы WordPress"
+
+msgid "WordPress Files (Exclude Database)"
+msgstr "Файлы WordPress (без базы данных)"
+
+msgid "Only Database"
+msgstr "Только база данных"
+
+msgid "Custom"
+msgstr "Выборочно"
+
+msgid "Backup components"
+msgstr "Компоненты резервной копии"
+
+msgid "Database"
+msgstr "База данных"
+
+msgid "Plugins"
+msgstr "Плагины"
+
+msgid "Themes"
+msgstr "Темы"
+
+msgid "Uploads"
+msgstr "Загруженные файлы"
+
+msgid "WordPress core"
+msgstr "Ядро WordPress"
+
+msgid "Other files in wp-content"
+msgstr "Другие файлы в wp-content"
+
+msgid "Choose at least one valid backup component."
+msgstr "Выберите хотя бы один допустимый компонент резервной копии."
+
+msgid "Backup components require the custom backup type."
+msgstr "Для выбора компонентов резервной копии требуется выбрать выборочный тип резервного копирования."
+
+msgid "minutes (1–525600)"
+msgstr "минут (1–525600)"
+
+msgid "Unsupported backup type. Choose database, files, or both."
+msgstr "Неподдерживаемый тип резервной копии. Выберите базу данных, файлы или то и другое."
+
+msgid "Incremental backups are not supported because backup chain restoration and retention are not available."
+msgstr "Инкрементное резервное копирование не поддерживается, поскольку восстановление цепочки копий и управление сроком их хранения недоступны."
+
+msgid "A backup type is required."
+msgstr "Необходимо выбрать тип резервной копии."
+
+msgid "Task timed out."
+msgstr "Время выполнения задачи истекло."
+
+msgid "Task time out."
+msgstr "Время выполнения задачи истекло."
+
+msgid "You have successfully added a remote storage."
+msgstr "Удалённое хранилище успешно добавлено."
+
+msgid "Last Backup:"
+msgstr "Последняя резервная копия:"
+
+msgid "Next Backup:"
+msgstr "Следующая резервная копия:"
+
+msgid "Custom Path"
+msgstr "Произвольный путь"
+
+msgid "Test and Add"
+msgstr "Проверить и добавить"
+
+msgid "Select bulk action"
+msgstr "Выберите массовое действие"
+
+msgid "Bulk Actions"
+msgstr "Массовые действия"
+
+msgid "Apply"
+msgstr "Применить"
+
+msgid "Search"
+msgstr "Поиск"
+
+msgid "Log Type"
+msgstr "Тип журнала"
+
+msgid "Action"
+msgstr "Действие"
+
+msgid "Actions"
+msgstr "Действия"
+
+msgid "Delete"
+msgstr "Удалить"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Add a storage"
+msgstr "Добавить хранилище"
+
+msgid "Daily"
+msgstr "Ежедневно"
+
+msgid "Weekly"
+msgstr "Еженедельно"
+
+msgid "Fortnightly"
+msgstr "Раз в две недели"
+
+msgid "Monthly"
+msgstr "Ежемесячно"
+
+msgid "Import"
+msgstr "Импорт"
+
+msgid "Export"
+msgstr "Экспорт"
+
+msgid "Add Now"
+msgstr "Добавить"
+
+msgid "Click the button to add the storage."
+msgstr "Нажмите кнопку, чтобы добавить хранилище."
+
+msgid "Rate Us"
+msgstr "Оценить плагин"
+
+msgid "Maybe Later"
+msgstr "Возможно, позже"
+
+msgid "Already Done"
+msgstr "Уже сделано"
+
+msgid "Never"
+msgstr "Никогда"
+
+msgid "Log File Name"
+msgstr "Имя файла журнала"
+
+msgid "Please select at least one item."
+msgstr "Выберите хотя бы один элемент."
+
+msgid "Storages"
+msgstr "Хранилища"
+
+msgid "Storage"
+msgstr "Хранилище"
+
+msgid "Storage Edit"
+msgstr "Изменение хранилища"
+
+msgid "Please choose one storage to save your backups (remote storage)"
+msgstr "Выберите удалённое хранилище для резервных копий"
+
+msgid "Storage Provider"
+msgstr "Поставщик хранилища"
+
+msgid "Remote Storage Alias"
+msgstr "Название удалённого хранилища"
+
+msgid "Edit the remote storage"
+msgstr "Изменить удалённое хранилище"
+
+msgid "Remove the remote storage"
+msgstr "Удалить удалённое хранилище"
+
+msgid "Save backups on localhost (web server)"
+msgstr "Сохранять резервные копии на сервере сайта"
+
+msgid "Seconds"
+msgstr "Секунды"
+
+msgid "Drop files here"
+msgstr "Перетащите файлы сюда"
+
+msgid "Select Files"
+msgstr "Выбрать файлы"
+
+msgid "or"
+msgstr "или"
+
+msgid "Next Step"
+msgstr "Далее"
+
+msgid "Post"
+msgstr "Запись"
+
+msgid "Page"
+msgstr "Страница"
+
+msgid "Invalid post type."
+msgstr "Недопустимый тип записи."
+
+msgid "Invalid post id."
+msgstr "Недопустимый идентификатор записи."
+
+msgid "Invalid post selection."
+msgstr "Недопустимый выбор записей."
+
+msgid "Invalid page."
+msgstr "Недопустимая страница."
+
+msgid "Show Posts"
+msgstr "Показать записи"
+
+msgid "Show Pages"
+msgstr "Показать страницы"
+
+msgid "Warning:"
+msgstr "Предупреждение:"
+
+msgid "Error:"
+msgstr "Ошибка: "
+
+msgid "Warning: An alias for remote storage is required."
+msgstr "Предупреждение: укажите название удалённого хранилища."
+
+msgid "Warning: The alias already exists in storage list."
+msgstr "Предупреждение: хранилище с таким названием уже существует."
+
+msgid "All Authors"
+msgstr "Все авторы"
+
+msgid "All Categories"
+msgstr "Все категории"
+
+msgid "All Folders"
+msgstr "Все папки"
+
+msgid "Author"
+msgstr "Автор"
+
+msgid "Assign author"
+msgstr "Назначить автора"
+
+msgid "Comments"
+msgstr "Комментарии"
+
+msgid "Choose post type"
+msgstr "Выберите тип записи"
+
+msgid "Choose what to export"
+msgstr "Выберите содержимое для экспорта"
+
+msgid "Choose the content you want to transfer"
+msgstr "Выберите содержимое для переноса"
+
+msgid "Export and Download"
+msgstr "Экспортировать и скачать"
+
+msgid "Export posts or pages with images in bulk."
+msgstr "Массовый экспорт записей или страниц с изображениями."
+
+msgid "Import posts or pages with images in bulk."
+msgstr "Массовый импорт записей или страниц с изображениями."
+
+msgid "Import completed successfully."
+msgstr "Импорт успешно завершён."
+
+msgid "Import failed."
+msgstr "Не удалось выполнить импорт."
+
+msgid "Upload and Import"
+msgstr "Загрузить и импортировать"
+
+msgid "Import Setting"
+msgstr "Настройки импорта"
+
+msgid "Filter Posts/Pages"
+msgstr "Фильтр записей и страниц"
+
+msgid "Post Type"
+msgstr "Тип записи"
+
+msgid "Post Types"
+msgstr "Типы записей"
+
+msgid "Published"
+msgstr "Опубликовано"
+
+msgid "Unpublished"
+msgstr "Не опубликовано"
+
+msgid "Reset Filters"
+msgstr "Сбросить фильтры"
+
+msgid "Select an existing author:"
+msgstr "Выберите существующего автора:"
+
+msgid "Please select an existing author to start importing."
+msgstr "Выберите существующего автора, чтобы начать импорт."
+
+msgid "Overwrite existing pages"
+msgstr "Перезаписывать существующие страницы"
+
+msgid "More post types coming soon..."
+msgstr "Скоро появятся другие типы записей..."
+
+msgid "Comment the export (optional)"
+msgstr "Комментарий к экспорту (необязательно)"
+
+msgid "Comment the export:"
+msgstr "Комментарий к экспорту:"
+
+msgid "Export error:"
+msgstr "Ошибка экспорта:"
+
+msgid "Total Posts:"
+msgstr "Всего записей:"
+
+msgid "Scan Uploaded Exports"
+msgstr "Найти загруженные файлы экспорта"
+
+msgid "Delete Exported Files In Folder"
+msgstr "Удалить файлы экспорта из папки"
+
+msgid "Auto-Migration"
+msgstr "Автоматический перенос"
+
+msgid "Choose what to migrate"
+msgstr "Выберите содержимое для переноса"
+
+msgid "Clone then Transfer"
+msgstr "Создать копию и перенести"
+
+msgid "Key"
+msgstr "Ключ"
+
+msgid "Key:"
+msgstr "Ключ:"
+
+msgid "The key has expired. Please delete it first and generate a new one."
+msgstr "Срок действия ключа истёк. Удалите его и создайте новый."
+
+msgid "The key will expire in: %s. Once the key expires, you need to generate a new key."
+msgstr "Срок действия ключа истечёт через: %s. После этого необходимо создать новый ключ."
+
+msgid "The key generated by this site cannot be added into this site."
+msgstr "Нельзя добавить на этот сайт ключ, созданный этим же сайтом."
+
+msgid "Failed to generate key."
+msgstr "Не удалось создать ключ."
+
+msgid "OK"
+msgstr "В порядке"
+
+msgid "N/A"
+msgstr "Нет данных"
+
+msgid "Start backing up the database."
+msgstr "Начало резервного копирования базы данных."
+
+msgid "Start backing up themes."
+msgstr "Начало резервного копирования тем."
+
+msgid "Start backing up plugins."
+msgstr "Начало резервного копирования плагинов."
+
+msgid "Start backing up uploads."
+msgstr "Начало резервного копирования загрузок."
+
+msgid "Start backing up wp-content."
+msgstr "Начало резервного копирования wp-content."
+
+msgid "Start backing up WordPress core."
+msgstr "Начало резервного копирования ядра WordPress."
+
+msgid "Start backing up other files."
+msgstr "Начало резервного копирования других файлов."
+
+msgid "Start backing up merged files."
+msgstr "Начало резервного копирования объединённых файлов."
+
+msgid " h"
+msgstr " ч"
+
+msgid " min"
+msgstr " мин"
+
+msgid " sec"
+msgstr " сек"
+
+msgid "Generate"
+msgstr "Создать"
+
+msgid "A key is required."
+msgstr "Необходимо указать ключ."
+
+msgid "The key is invalid."
+msgstr "Недействительный ключ."
+
+msgid "The key has expired."
+msgstr "Срок действия ключа истёк."
+
+msgid "The key will expire in"
+msgstr "Ключ истечёт через"
+
+msgid "Please paste the key below."
+msgstr "Вставьте ключ ниже."
+
+msgid "How to get a site key?"
+msgstr "Как получить ключ сайта?"
+
+msgid "Keep permalink when transferring website"
+msgstr "Сохранить постоянные ссылки при переносе сайта"
+
+msgid "Transfer succeeded. Please scan the backup list on the destination site to display the backup, then restore the backup."
+msgstr "Перенос завершён. Обновите список резервных копий на целевом сайте, затем восстановите копию."
+
+msgid "Failed to generate a secure migration authentication key."
+msgstr "Не удалось создать безопасный ключ авторизации для переноса."
+
+msgid "Advanced Settings"
+msgstr "Дополнительные настройки"
+
+msgid "General Settings"
+msgstr "Общие настройки"
+
+msgid "Advanced Schedule"
+msgstr "Расширенное расписание"
+
+msgid "Schedule Settings"
+msgstr "Настройки расписания"
+
+msgid "Schedule Status:"
+msgstr "Состояние расписания:"
+
+msgid "Scheduled"
+msgstr "По расписанию"
+
+msgid "Missed schedule"
+msgstr "Пропущенная задача"
+
+msgid "Manual"
+msgstr "Вручную"
+
+msgid "Succeeded"
+msgstr "Успешно"
+
+msgid "Failed"
+msgstr "Ошибка"
+
+msgid "Enabled"
+msgstr "Включено"
+
+msgid "Disabled"
+msgstr "Выключено"
+
+msgid "Uploaded"
+msgstr "Загружено"
+
+msgid "Migration"
+msgstr "Перенос"
+
+msgid "Enable backup schedule"
+msgstr "Включить резервное копирование по расписанию"
+
+msgid "+ Add another schedule"
+msgstr "+ Добавить расписание"
+
+msgid "12 Hours"
+msgstr "12 часов"
+
+msgid "12Hours"
+msgstr "12 часов"
+
+msgid "2 hours"
+msgstr "2 часа"
+
+msgid "8 hours"
+msgstr "8 часов"
+
+msgid "24 hours"
+msgstr "24 часа"
+
+msgid "Enable email report"
+msgstr "Включить отчёты по электронной почте"
+
+msgid "Always send an email notification when a backup is complete"
+msgstr "Всегда отправлять уведомление после завершения резервного копирования"
+
+msgid "Only send an email notification when a backup fails"
+msgstr "Отправлять уведомление только при ошибке резервного копирования"
+
+msgid "Test Email"
+msgstr "Проверить отправку письма"
+
+msgid "An email address is required."
+msgstr "Укажите адрес электронной почты."
+
+msgid "Invalid email address"
+msgstr "Недействительный адрес электронной почты"
+
+msgid "Please enter a valid email address."
+msgstr "Введите действительный адрес электронной почты."
+
+msgid "Unable to send email. Please check the configuration of email server."
+msgstr "Не удалось отправить письмо. Проверьте настройки почтового сервера."
+
+msgid "Calculate Sizes"
+msgstr "Рассчитать размеры"
+
+msgid "Calculate the size of files, folder and database before backing up"
+msgstr "Рассчитывать размер файлов, папок и базы данных перед резервным копированием"
+
+msgid "Database Size:"
+msgstr "Размер базы данных:"
+
+msgid "Local Storage Directory:"
+msgstr "Каталог локального хранилища:"
+
+msgid "Local storage directory:"
+msgstr "Каталог локального хранилища:"
+
+msgid "Remote Storage Directory:"
+msgstr "Каталог удалённого хранилища:"
+
+msgid "Web Server Directory:"
+msgstr "Каталог веб-сервера:"
+
+msgid "All backups will be uploaded to this directory."
+msgstr "Все резервные копии будут загружаться в этот каталог."
+
+msgid "The local storage path is required."
+msgstr "Укажите путь к локальному хранилищу."
+
+msgid "Keep storing the backups in localhost after uploading to remote storage"
+msgstr "Сохранять локальные копии после загрузки в удалённое хранилище"
+
+msgid "Send Backup to Remote Storage:"
+msgstr "Отправить резервную копию в удалённое хранилище:"
+
+msgid "Send backups to remote storage (You can choose whether to keep the backup in localhost after it is uploaded to cloud storage in Settings.)"
+msgstr "Отправлять резервные копии в удалённое хранилище (в настройках можно выбрать, сохранять ли локальную копию после загрузки)."
+
+msgid "Save Backups to Local"
+msgstr "Сохранять резервные копии локально"
+
+msgid "Remove out-of-date backups"
+msgstr "Удалить устаревшие резервные копии"
+
+msgid "Out of date backups have been removed."
+msgstr "Устаревшие резервные копии удалены."
+
+msgid "The action is irreversible! It will remove all backups are out-of-date (including local web server and remote storage) if they exist."
+msgstr "Это действие необратимо! Все устаревшие резервные копии будут удалены с локального сервера и из удалённого хранилища."
+
+msgid "Delete the backup"
+msgstr "Удалить резервную копию"
+
+msgid "Delete the selected backups"
+msgstr "Удалить выбранные резервные копии"
+
+msgid "Are you sure to remove this backup? This backup will be deleted permanently."
+msgstr "Удалить эту резервную копию? Она будет удалена без возможности восстановления."
+
+msgid "Are you sure to remove the selected backups? These backups will be deleted permanently."
+msgstr "Удалить выбранные резервные копии? Они будут удалены без возможности восстановления."
+
+msgid "This backup can only be deleted manually"
+msgstr "Эту резервную копию можно удалить только вручную"
+
+msgid "Unable to delete the locked backup. Please unlock it first and try again."
+msgstr "Не удалось удалить заблокированную резервную копию. Сначала разблокируйте её и повторите попытку."
+
+msgid "This request might delete the backup being downloaded, are you sure you want to continue?"
+msgstr "Это действие может удалить скачиваемую резервную копию. Продолжить?"
+
+msgid "This request will delete the backup being downloaded, are you sure you want to continue?"
+msgstr "Это действие удалит скачиваемую резервную копию. Продолжить?"
+
+msgid "The backup is stored on the remote storage, click on the button to download it to localhost."
+msgstr "Резервная копия хранится удалённо. Нажмите кнопку, чтобы скачать её на сервер сайта."
+
+msgid "Retrieve the backup to localhost"
+msgstr "Скачать резервную копию на сервер сайта"
+
+msgid "Scan uploaded backup or received backup"
+msgstr "Найти загруженные или полученные резервные копии"
+
+msgid "Tips: Click the button below to scan all uploaded or received backups in directory"
+msgstr "Совет: нажмите кнопку ниже, чтобы найти загруженные или полученные резервные копии в каталоге"
+
+msgid "Uploaded Backup:"
+msgstr "Загруженная резервная копия:"
+
+msgid "File"
+msgstr "Файл"
+
+msgid "Files"
+msgstr "Файлы"
+
+msgid "File Name"
+msgstr "Имя файла"
+
+msgid "Folder"
+msgstr "Папка"
+
+msgid "Path"
+msgstr "Путь"
+
+msgid "Size"
+msgstr "Размер"
+
+msgid "Count"
+msgstr "Количество"
+
+msgid "Last Modified"
+msgstr "Последнее изменение"
+
+msgid "Total Folders:"
+msgstr "Всего папок:"
+
+msgid "Downloaded Size:"
+msgstr "Скачано:"
+
+msgid "Empty"
+msgstr "Пусто"
+
+msgid "File not found"
+msgstr "Файл не найден"
+
+msgid "File not found. Please retry again."
+msgstr "Файл не найден. Повторите попытку."
+
+msgid "File size not match. please retry again."
+msgstr "Размер файла не совпадает. Повторите попытку."
+
+msgid "The restore file not found. Please verify the file exists."
+msgstr "Файл восстановления не найден. Проверьте, существует ли он."
+
+msgid "The last backup message not found."
+msgstr "Сообщение о последнем резервном копировании не найдено."
+
+msgid "Getting backup directory failed. Please try again later."
+msgstr "Не удалось получить каталог резервных копий. Повторите попытку позже."
+
+msgid "Retrieving the backup information failed while showing log. Please try again later."
+msgstr "Не удалось получить сведения о резервной копии для отображения журнала. Повторите попытку позже."
+
+msgid "Retrying"
+msgstr "Повторная попытка"
+
+msgid "Ready to backup. Progress: 0%, running time: 0second."
+msgstr "Всё готово к резервному копированию. Прогресс: 0%, время выполнения: 0 секунд."
+
+msgid "Ready to export. Progress: 0%, running time: 0second."
+msgstr "Всё готово к экспорту. Прогресс: 0%, время выполнения: 0 секунд."
+
+msgid "Error occurred while parsing the request data. Please try to run backup again."
+msgstr "Ошибка обработки данных запроса. Повторите резервное копирование."
+
+msgid "Error occurred while parsing the request data. Please try to run export task again."
+msgstr "Ошибка обработки данных запроса. Повторите экспорт."
+
+msgid "We detected that there is already a running backup task. Please wait until it completes then try again."
+msgstr "Резервное копирование уже выполняется. Дождитесь его завершения и повторите попытку."
+
+msgid "The backup is not responding for a while, do you want to force cancel it?"
+msgstr "Резервное копирование некоторое время не отвечает. Принудительно отменить его?"
+
+msgid "Please do not close the page or switch to other pages when a restore task is running, as it could trigger some unexpected errors."
+msgstr "Не закрывайте страницу и не переходите на другие страницы во время восстановления: это может вызвать ошибки."
+
+msgid "Server Address"
+msgstr "Адрес сервера"
+
+msgid "Server Time:"
+msgstr "Время сервера:"
+
+msgid "User Name"
+msgstr "Имя пользователя"
+
+msgid "User Password"
+msgstr "Пароль пользователя"
+
+msgid "Port"
+msgstr "Порт"
+
+msgid "Enter the server address."
+msgstr "Введите адрес сервера."
+
+msgid "Enter the server port."
+msgstr "Введите порт сервера."
+
+msgid "Enter the user name."
+msgstr "Введите имя пользователя."
+
+msgid "Enter the user password."
+msgstr "Введите пароль пользователя."
+
+msgid "FTP login"
+msgstr "Имя пользователя FTP"
+
+msgid "FTP password"
+msgstr "Пароль FTP"
+
+msgid "FTP port: 21"
+msgstr "Порт FTP: 21"
+
+msgid "Enter the FTP server."
+msgstr "Введите адрес FTP-сервера."
+
+msgid "Enter the FTP server password."
+msgstr "Введите пароль FTP-сервера."
+
+msgid "Enter your FTP server user name."
+msgstr "Введите имя пользователя FTP-сервера."
+
+msgid "Required SHA256 host key fingerprint, obtained from the server administrator over a trusted channel."
+msgstr "Обязательный отпечаток ключа сервера SHA256, полученный от администратора по доверенному каналу."
+
+msgid "Enter Your FTP Account"
+msgstr "Введите данные FTP"
+
+msgid "Enter Your SFTP Account"
+msgstr "Введите данные SFTP"
+
+msgid "Enter Your Amazon S3 Account"
+msgstr "Введите данные Amazon S3"
+
+msgid "Enter Your DigitalOcean Spaces Account"
+msgstr "Введите данные DigitalOcean Spaces"
+
+msgid "Enter Your Dropbox Information"
+msgstr "Введите данные Dropbox"
+
+msgid "Enter Your Google Drive Information"
+msgstr "Введите данные Google Drive"
+
+msgid "Enter Your Microsoft OneDrive Information"
+msgstr "Введите данные Microsoft OneDrive"
+
+msgid "Amazon S3 access key"
+msgstr "Ключ доступа Amazon S3"
+
+msgid "Amazon S3 secret key"
+msgstr "Секретный ключ Amazon S3"
+
+msgid "DigitalOcean Spaces access key"
+msgstr "Ключ доступа DigitalOcean Spaces"
+
+msgid "DigitalOcean Spaces secret key"
+msgstr "Секретный ключ DigitalOcean Spaces"
+
+msgid "Enter your Amazon S3 access key."
+msgstr "Введите ключ доступа Amazon S3."
+
+msgid "Enter your Amazon S3 secret key."
+msgstr "Введите секретный ключ Amazon S3."
+
+msgid "Enter your DigitalOcean Spaces access key"
+msgstr "Введите ключ доступа DigitalOcean Spaces"
+
+msgid "Enter your DigitalOcean Spaces secret key"
+msgstr "Введите секретный ключ DigitalOcean Spaces"
+
+msgid "Enter the DigitalOcean Endpoint for the storage"
+msgstr "Введите адрес конечной точки хранилища DigitalOcean"
+
+msgid "Authenticate with Dropbox"
+msgstr "Авторизоваться в Dropbox"
+
+msgid "Authenticate with Google Drive"
+msgstr "Авторизоваться в Google Drive"
+
+msgid "Authenticate with Microsoft OneDrive"
+msgstr "Авторизоваться в Microsoft OneDrive"
+
+msgid "Click to get Dropbox authentication."
+msgstr "Нажмите для авторизации в Dropbox."
+
+msgid "Click to get Google authentication."
+msgstr "Нажмите для авторизации в Google."
+
+msgid "Click to get Microsoft authentication."
+msgstr "Нажмите для авторизации в Microsoft."
+
+msgid "You have authenticated the Dropbox account as your remote storage."
+msgstr "Аккаунт Dropbox авторизован как удалённое хранилище."
+
+msgid "You have authenticated the Google Drive account as your remote storage."
+msgstr "Аккаунт Google Drive авторизован как удалённое хранилище."
+
+msgid "You have authenticated the Microsoft OneDrive account as your remote storage."
+msgstr "Аккаунт Microsoft OneDrive авторизован как удалённое хранилище."
+
+msgid "Choose one storage from the list to be the default storage."
+msgstr "Выберите хранилище по умолчанию из списка."
+
+msgid "You have successfully changed your default remote storage."
+msgstr "Удалённое хранилище по умолчанию успешно изменено."
+
+msgid "Deleting a remote storage will make it unavailable until it is added again. Are you sure to continue?"
+msgstr "После удаления удалённое хранилище будет недоступно, пока вы не добавите его снова. Продолжить?"
+
+msgid "Failed to get the remote storage information. Please try again later."
+msgstr "Не удалось получить сведения об удалённом хранилище. Повторите попытку позже."
+
+msgid "Failed to delete the remote storage, can not retrieve the storage infomation. Please try again."
+msgstr "Не удалось удалить удалённое хранилище: сведения о нём недоступны. Повторите попытку."
+
+msgid "Server-side encryption."
+msgstr "Шифрование на стороне сервера."
+
+msgid "Storage class: Standard (infrequent access)."
+msgstr "Класс хранения: Standard (редкий доступ)."
+
+msgid "Optional S3-compatible HTTPS endpoint and signing region. Leave both empty for Amazon S3 automatic detection. Choose the addressing style required by your provider. Signature V4 is used."
+msgstr "Необязательные адрес S3-совместимой конечной точки HTTPS и регион подписи. Для автоматического определения Amazon S3 оставьте оба поля пустыми. Выберите стиль адресации, требуемый вашим поставщиком. Используется Signature V4."
+
+msgid "Media Cleaner Settings"
+msgstr "Настройки очистки медиафайлов"
+
+msgid "Scan Media"
+msgstr "Сканировать медиафайлы"
+
+msgid "Scan"
+msgstr "Сканировать"
+
+msgid "Enable Quick Scan"
+msgstr "Включить быстрое сканирование"
+
+msgid "Checking this option will speed up your scans but may produce lower accuracy."
+msgstr "Этот параметр ускоряет сканирование, но может снизить его точность."
+
+msgid "Isolated Media"
+msgstr "Изолированные медиафайлы"
+
+msgid "Isolate all images"
+msgstr "Изолировать все изображения"
+
+msgid "Isolate selected images"
+msgstr "Изолировать выбранные изображения"
+
+msgid "Isolating images..."
+msgstr "Изоляция изображений..."
+
+msgid "Delete all images"
+msgstr "Удалить все изображения"
+
+msgid "Delete selected images"
+msgstr "Удалить выбранные изображения"
+
+msgid "Delete Image URL"
+msgstr "Удалить URL изображения"
+
+msgid "Exclude images by folder path"
+msgstr "Исключить изображения по пути к папке"
+
+msgid "Media Files Size"
+msgstr "Размер медиафайлов"
+
+msgid "Media path:"
+msgstr "Путь к медиафайлам:"
+
+msgid "Thumbnail"
+msgstr "Миниатюра"
+
+msgid "The selected item(s) will be permanently deleted. Are you sure you want to continue?"
+msgstr "Выбранные элементы будут удалены без возможности восстановления. Продолжить?"
+
+msgid "The selected junk files have been deleted."
+msgstr "Выбранные ненужные файлы удалены."
+
+msgid "Choose at least one type of junk files for deleting."
+msgstr "Выберите хотя бы один тип ненужных файлов для удаления."
+
+msgid "Staging Settings"
+msgstr "Настройки тестовой копии"
+
+msgid "Staging Logs"
+msgstr "Журналы тестовой копии"
+
+msgid "Create A Staging Site"
+msgstr "Создать тестовую копию сайта"
+
+msgid "Create A Fresh WordPress Install"
+msgstr "Создать новую установку WordPress"
+
+msgid "Click OK to start creating the staging site."
+msgstr "Нажмите OK, чтобы начать создание тестовой копии сайта."
+
+msgid "Click OK to start creating fresh WordPress install."
+msgstr "Нажмите OK, чтобы начать создание новой установки WordPress."
+
+msgid "Are you sure to delete this staging site?"
+msgstr "Удалить эту тестовую копию сайта?"
+
+msgid "Are you sure to restart this staging site?"
+msgstr "Перезапустить эту тестовую копию сайта?"
+
+msgid "Anyone can visit the staging site"
+msgstr "Тестовая копия доступна всем посетителям"
+
+msgid "Keep staging sites when deleting the plugin"
+msgstr "Сохранять тестовые копии при удалении плагина"
+
+msgid "Staging Memory Limit"
+msgstr "Ограничение памяти для тестовой копии"
+
+msgid "Delay Between Requests"
+msgstr "Задержка между запросами"
+
+msgid "DB Copy Count"
+msgstr "Количество копируемых строк БД"
+
+msgid "DB Replace Count"
+msgstr "Количество заменяемых строк БД"
+
+msgid "File Copy Count"
+msgstr "Количество копируемых файлов"
+
+msgid "PHP Memory Limit for backup"
+msgstr "Ограничение памяти PHP для резервного копирования"
+
+msgid "PHP Memory Limit for restoration"
+msgstr "Ограничение памяти PHP для восстановления"
+
+msgid "PHP Script Execution Timeout"
+msgstr "Ограничение времени выполнения скрипта PHP"
+
+msgid "PHP script execution timeout for backup"
+msgstr "Ограничение времени выполнения скрипта PHP при резервном копировании"
+
+msgid "PHP script execution timeout for restore"
+msgstr "Ограничение времени выполнения скрипта PHP при восстановлении"
+
+msgid "Database access method."
+msgstr "Способ доступа к базе данных."
+
+msgid "Chunk Size"
+msgstr "Размер части"
+
+msgid "Max File Size"
+msgstr "Максимальный размер файла"
+
+msgid "Split a sql file every this size"
+msgstr "Разделять SQL-файл при достижении этого размера"
+
+msgid "Extract files by index for restoration"
+msgstr "Извлекать файлы по индексу при восстановлении"
+
+msgid "Maximum rows of data to be processed per request for restoration"
+msgstr "Максимальное число строк данных за один запрос при восстановлении"
+
+msgid "Maximum rows of data to be processed per request."
+msgstr "Максимальное число строк данных за один запрос."
+
+msgid "Maximum size of sql file to be imported per request for restoration"
+msgstr "Максимальный размер SQL-файла для импорта за один запрос при восстановлении"
+
+msgid "The smaller it is, the slower the restoration will be, but the lower the chance of a timeout error."
+msgstr "Чем меньше значение, тем медленнее восстановление, но ниже вероятность превышения времени ожидания."
+
+msgid "The number of files compressed to the backup zip each time"
+msgstr "Количество файлов, сжимаемых в ZIP-архив за один раз"
+
+msgid "Exclude the files which are larger than"
+msgstr "Исключить файлы размером более"
+
+msgid "Enable Incremental Backup"
+msgstr "Включить инкрементное резервное копирование"
+
+msgid "Show WPvivid backup plugin on top admin bar"
+msgstr "Показывать плагин Бэкапыч в верхней панели администратора"
+
+msgid "Roles & Capabilities"
+msgstr "Роли и права"
+
+msgid "Website Info Key"
+msgstr "Параметр сайта"
+
+msgid "Website Info Value"
+msgstr "Значение параметра сайта"
+
+msgid "Sending debug information is disabled."
+msgstr "Отправка диагностической информации отключена."
+
+msgid "Features"
+msgstr "Возможности"
+
+msgid "Pro feature"
+msgstr "Функция Pro"
+
+msgid "Domains"
+msgstr "Домены"
+
+msgid "2 domains"
+msgstr "2 домена"
+
+msgid "Up to 10 domains"
+msgstr "До 10 доменов"
+
+msgid "Up to 50 domains"
+msgstr "До 50 доменов"
+
+msgid "Unlimited domains"
+msgstr "Неограниченное число доменов"
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "Remove"
+msgstr "Удалить"
+
+msgid "Are you sure to continue?"
+msgstr "Продолжить?"
+
+msgid "Tip:"
+msgstr "Совет:"
+
+msgid "Type:"
+msgstr "Тип:"
+
+msgid "Sample:"
+msgstr "Пример:"
+
+msgid "unknown"
+msgstr "неизвестно"
+
+msgid "restore failed error unknown"
+msgstr "Восстановление не удалось: неизвестная ошибка"
+
+msgid "Invalid author."
+msgstr "Недопустимый автор."
+
+msgid "Invalid category."
+msgstr "Недопустимая категория."
+
+msgid "Invalid user."
+msgstr "Недопустимый пользователь."
+
+msgid "Invalid post ids."
+msgstr "Недопустимые идентификаторы записей."
+
+msgid "Invalid post date."
+msgstr "Недопустимая дата записи."
+
+msgid "Invalid post title."
+msgstr "Недопустимый заголовок записи."
+
+msgid "Invalid post query."
+msgstr "Недопустимый запрос записей."
+
+msgid "Invalid export request."
+msgstr "Недопустимый запрос экспорта."
+
+msgid "Invalid export selection."
+msgstr "Недопустимый выбор для экспорта."
+
+msgid "Invalid export data."
+msgstr "Недопустимые данные экспорта."
+
+msgid "Invalid export id."
+msgstr "Недопустимый идентификатор экспорта."
+
+msgid "Invalid export ids."
+msgstr "Недопустимые идентификаторы экспорта."
+
+msgid "Invalid export task id."
+msgstr "Недопустимый идентификатор задачи экспорта."
+
+msgid "Invalid export comment."
+msgstr "Недопустимый комментарий к экспорту."
+
+msgid "Invalid import option."
+msgstr "Недопустимый параметр импорта."
+
+msgid "Invalid import file name."
+msgstr "Недопустимое имя файла импорта."
+
+msgid "Invalid download file name."
+msgstr "Недопустимое имя скачиваемого файла."
+
+msgid "Invalid download request. Please retry again."
+msgstr "Недопустимый запрос скачивания. Повторите попытку."
+
+msgid "Invalid file name. Please retry again."
+msgstr "Недопустимое имя файла. Повторите попытку."
+
+msgid "Invalid file size. Please retry again."
+msgstr "Недопустимый размер файла. Повторите попытку."
+
+msgid "Invalid file type"
+msgstr "Недопустимый тип файла"
+
+msgid "Invalid list request."
+msgstr "Недопустимый запрос списка."
+
+msgid "Invalid log file name."
+msgstr "Недопустимое имя файла журнала."
+
+msgid "Invalid migration client."
+msgstr "Недопустимый клиент переноса."
+
+msgid "Unable to create directory %s. Is its parent directory writable by the server?"
+msgstr "Не удалось создать каталог %s. Доступен ли его родительский каталог для записи сервером?"
+
+msgid "The source site is using %1$s version %2$s. Please update it to version %3$s or later, generate a new migration key, and try again."
+msgstr "На исходном сайте используется %1$s версии %2$s. Обновите его до версии %3$s или новее, создайте новый ключ переноса и повторите попытку."
+
+msgid "Sorry, this file type is not permitted for security reasons."
+msgstr "Извините, этот тип файла запрещён по соображениям безопасности."
+
+msgid "The simplexml extension is not detected. Please install the extension first."
+msgstr "Расширение SimpleXML не обнаружено. Сначала установите его."
+
+msgid "The pdo_mysql extension is not detected. Please install the extension first or choose wpdb option for Database connection method."
+msgstr "Расширение pdo_mysql не обнаружено. Установите его или выберите wpdb в качестве способа подключения к базе данных."
+
+msgid "Class PclZip is not detected. Please update or reinstall your WordPress."
+msgstr "Класс PclZip не обнаружен. Обновите или переустановите WordPress."
+
+msgid "There was an error when reading this WXR file"
+msgstr "Ошибка чтения файла WXR"
+
+msgid "This does not appear to be a WXR file, missing/invalid WXR version number"
+msgstr "Похоже, это не файл WXR: номер версии WXR отсутствует или недействителен"
+
+msgid "Fetching attachments is not enabled"
+msgstr "Получение вложений не включено"
+
+msgid "Only letters and numbers are allowed in the export comment."
+msgstr "В комментарии к экспорту разрешены только буквы и цифры."
+
+msgid "Empty post id."
+msgstr "Не указан идентификатор записи."
+
+msgid "The selected file is not the setting file for WPvivid. Please upload the right file."
+msgstr "Выбранный файл не является файлом настроек Бэкапыча. Загрузите подходящий файл."
+
+msgid "Creating scheduled tasks failed. Please try again later."
+msgstr "Не удалось создать задачи по расписанию. Повторите попытку позже."
+
+msgid "The backup task is not responding."
+msgstr "Задача резервного копирования не отвечает."
+
+msgid "The export task is not responding."
+msgstr "Задача экспорта не отвечает."
+
+msgid "Cheers! WPvivid Backup plugin has restored successfully your website. If you found WPvivid Backup plugin helpful, a 5-star rating would be highly appreciated, which motivates us to keep providing new features."
+msgstr "Сайт успешно восстановлен с помощью Бэкапыча. Если плагин оказался полезен, оценка в пять звёзд поможет нам и дальше добавлять новые возможности."
+
+msgid "Backup & Migration Pro"
+msgstr "Резервное копирование и перенос Pro"
+
+msgid "Staging Pro"
+msgstr "Тестовая копия Pro"
+
+msgid "WPvivid Image Cleaner"
+msgstr "Очистка изображений Бэкапыча"
+
+msgid "WPvivid Plugins - Staging"
+msgstr "Бэкапыч — тестовая копия"
+
+msgid "White Label"
+msgstr "Собственный бренд"
+
+msgid "Freelancer"
+msgstr "Фрилансер"
+
+msgid "Small Business"
+msgstr "Малый бизнес"
+
+msgid "Ultimate"
+msgstr "Максимальный"
+
+msgid "MB"
+msgstr "МБ"
+
+msgid "Number of DB rows, that are copied within one ajax query. The higher value makes the database copy process faster. \n                Please try a high value to find out the highest possible value. If you encounter timeout errors, try lower values until no \n                more errors occur."
+msgstr "Количество строк базы данных, копируемых за AJAX-запрос. Увеличение ускоряет копирование. Подберите максимальное значение; при превышении времени ожидания уменьшайте его до исчезновения ошибок."
+
+msgid "Number of DB rows, that are processed within one ajax query. The higher value makes the DB replacement process faster. \n                If timeout erros occur, decrease the value because this process consumes a lot of memory."
+msgstr "Количество строк базы данных, обрабатываемых за AJAX-запрос. Увеличение ускоряет замену. При превышении времени ожидания уменьшите значение: процесс потребляет много памяти."
+
+msgid "Number of files to copy that will be copied within one ajax request. The higher value makes the file copy process faster. \n                Please try a high value to find out the highest possible value. If you encounter timeout errors, try lower values until no more errors occur."
+msgstr "Количество файлов, копируемых за AJAX-запрос. Увеличение ускоряет копирование. Подберите максимальное значение; при превышении времени ожидания уменьшайте его до исчезновения ошибок."
+
+msgid "%1$s has updated its bundled phpseclib library. Your current %2$s version may not work correctly with this update, affecting SFTP, Auto Migration, and encrypted database backups and restores. Please update %2$s to version %3$s or later."
+msgstr "%1$s обновил встроенную библиотеку phpseclib. Текущая версия %2$s может работать с ней некорректно, что повлияет на SFTP, автоматический перенос и зашифрованные резервные копии базы данных. Обновите %2$s до версии %3$s или новее."
+
+msgid "1. Create and download backups for a specific child site"
+msgstr "1. Создавать и скачивать резервные копии выбранного дочернего сайта"
+
+msgid "2. Set backup schedules for all child sites"
+msgstr "2. Настраивать расписание резервного копирования для всех дочерних сайтов"
+
+msgid "3. Set WPvivid Backup Free and Pro settings for all child sites"
+msgstr "3. Настраивать WPvivid Backup Free и Pro для всех дочерних сайтов"
+
+msgid "4. Install, claim and update WPvivid Backup Pro for child sites in bulk"
+msgstr "4. Массово устанавливать, активировать и обновлять WPvivid Backup Pro на дочерних сайтах"
+
+msgid "5. Set up remote storage for child sites in bulk (for WPvivid Backup Pro only)"
+msgstr "5. Массово настраивать удалённые хранилища дочерних сайтов (только WPvivid Backup Pro)"
+
+msgid "If you are a MainWP user, you can set up and control WPvivid Backup Free and Pro for every child site directly from your MainWP dashboard, using our WPvivid Backup for MainWP extension."
+msgstr "Пользователи MainWP могут настраивать и контролировать WPvivid Backup Free и Pro для каждого дочернего сайта прямо из панели MainWP с помощью расширения WPvivid Backup for MainWP."
+
+msgid "Adjust this value to apply for a temporary PHP memory limit for WPvivid backup plugin in restore process. We set this value to 256M by default. Increase the value if you encounter a memory exhausted error. Note: some web hosting providers may not support this."
+msgstr "Временное ограничение памяти PHP для восстановления Бэкапыча. По умолчанию — 256M. Увеличьте значение при ошибке нехватки памяти. Некоторые хостинги могут не поддерживать этот параметр."
+
+msgid "Adjust this value to apply for a temporary PHP memory limit for WPvivid backup plugin to run a backup. We set this value to 256M by default. Increase the value if you encounter a memory exhausted error. Note: some web hosting providers may not support this."
+msgstr "Временное ограничение памяти PHP для резервного копирования Бэкапыча. По умолчанию — 256M. Увеличьте значение при ошибке нехватки памяти. Некоторые хостинги могут не поддерживать этот параметр."
+
+msgid "Adjust this value to apply for a temporary PHP memory limit for the plugin to create a staging site. \n                We set this value to 256M by default. Increase the value if you encounter a memory exhausted error. Note: some \n                web hosting providers may not support this."
+msgstr "Временное ограничение памяти PHP для создания тестового сайта. По умолчанию — 256M. Увеличьте значение при ошибке нехватки памяти. Некоторые хостинги могут не поддерживать этот параметр."
+
+msgid "Authentication failed, the client_secrets.json file is missing. Please make sure the client_secrets.json file is in wpvivid-backuprestore\\includes\\customclass directory."
+msgstr "Ошибка авторизации: файл client_secrets.json отсутствует. Убедитесь, что он находится в каталоге wpvivid-backuprestore\\includes\\customclass."
+
+msgid "Authentication failed, the format of the client_secrets.json file is incorrect. Please delete and re-install the plugin to recreate the file."
+msgstr "Ошибка авторизации: неверный формат файла client_secrets.json. Удалите и заново установите плагин, чтобы создать файл."
+
+msgid "Display domain(url) of current site in backup name. (e.g. domain_wpvivid-5ceb938b6dca9_2019-05-27-07-36_backup_all.zip)"
+msgstr "Добавлять домен (URL) текущего сайта в имя резервной копии (например, domain_wpvivid-5ceb938b6dca9_2019-05-27-07-36_backup_all.zip)."
+
+msgid "Note: The files you want to upload must be a backup created by WPvivid backup plugin. Make sure that uploading every part of a backup to the directory if the backup is split into many parts"
+msgstr "Примечание: загружаемые файлы должны быть резервной копией, созданной Бэкапычем. Если копия разделена на несколько частей, загрузите в каталог все части."
+
+msgid "Some web hosting providers limit large zip files (e.g. 200MB), and therefore splitting your backup into many parts is an ideal way to avoid hitting the limitation if you are running a big website.  Please try to adjust the value if you are encountering backup errors. When you set a value of 0MB, backups will be split every 4GB."
+msgstr "Некоторые хостинги ограничивают размер ZIP-файлов (например, 200 МБ). Разделение копии помогает обойти ограничение для больших сайтов. При ошибках попробуйте изменить значение. При 0 МБ копии разделяются на части по 4 ГБ."
+
+msgid "Some web hosting providers limit large zip files (e.g. 200MB), and therefore splitting your backup into many parts is an ideal way to avoid hitting the limitation if you are running a big website. Please try to adjust the value if you are encountering backup errors. If you use a value of 0 MB, any backup files won't be split."
+msgstr "Некоторые хостинги ограничивают размер ZIP-файлов (например, 200 МБ). Разделение копии помогает обойти ограничение для больших сайтов. При ошибках попробуйте изменить значение. При 0 МБ файлы резервной копии не разделяются."
+
+msgid "The time-out is not your server PHP time-out. With the execution time exhausted, our plugin will shut the process of backup down. If the progress of backup encounters a time-out, that means you have a medium or large sized website, please try to scale the value bigger."
+msgstr "Это ограничение времени отличается от ограничения PHP на сервере. По истечении времени плагин остановит резервное копирование. Если время истекает при копировании среднего или большого сайта, увеличьте значение."
+
+msgid "The time-out is not your server PHP time-out. With the execution time exhausted, our plugin will shut the process of restore down. If the progress of restore encounters a time-out, that means you have a medium or large sized website, please try to scale the value bigger."
+msgstr "Это ограничение времени отличается от ограничения PHP на сервере. По истечении времени плагин остановит восстановление. Если время истекает при восстановлении среднего или большого сайта, увеличьте значение."
+
+msgid "The time-out is not your server PHP time-out. With the execution time exhausted, our plugin will shut down the progress of \n                creating a staging site. If the progress  encounters a time-out, that means you have a medium or large sized website. Please try to \n                scale the value bigger."
+msgstr "Это ограничение времени отличается от ограничения PHP на сервере. По истечении времени плагин остановит создание тестового сайта. Если время истекает при создании копии среднего или большого сайта, увеличьте значение."
+
+msgid "When taking a backup, the plugin will compress this number of files to the backup zip each time. The default value is 500. The lower the value, the longer time the backup will take, but the higher the backup success rate. If you encounter a backup timeout issue, try to decrease this value."
+msgstr "Количество файлов, сжимаемых в ZIP-архив резервной копии за один раз. По умолчанию — 500. Меньшее значение увеличивает время копирования, но повышает вероятность успеха. При превышении времени ожидания попробуйте уменьшить значение."
+
+msgid "ZipArchive has a better flexibility which provides a higher backup success rate and speed. WPvivid Backup Plugin uses ZipArchive method by default. Using this method requires the ZIP extension to be installed within your PHP."
+msgstr "ZipArchive более гибок и обеспечивает высокую скорость и надёжность копирования. Бэкапыч использует его по умолчанию. Для этого метода требуется расширение ZIP для PHP."
+
+msgid "e.g. if you choose a chunk size of 2MB, a 8MB file will use 4 chunks. Decreasing this value will break the ISP's transmission limit, for example:512KB"
+msgstr "Например, при размере части 2 МБ файл размером 8 МБ будет разделён на 4 части. Уменьшение значения помогает обойти ограничение передачи провайдера, например 512 КБ."
+
+msgid "The key will expire in "
+msgstr "Срок действия ключа истечёт через "
+
+msgid "Last Backup: "
+msgstr "Последняя резервная копия: "
+
+msgid "Next Backup: "
+msgstr "Следующая резервная копия: "
+
+msgid "Schedule Status: "
+msgstr "Состояние расписания: "
+
+msgid "Server Time: "
+msgstr "Время сервера: "
+
+msgid "Media path: "
+msgstr "Путь к медиафайлам: "
+
+msgid "Note: "
+msgstr "Примечание: "
+
+msgid "Type: "
+msgstr "Тип: "
+
+msgid "Uploaded Backup: "
+msgstr "Загруженная резервная копия: "
+
+msgid "lsolated Folder Path: "
+msgstr "Путь к папке изолированных файлов: "
+
+msgid "Action\t"
+msgstr "Действие\t"
+
+msgid "Log File Name\t"
+msgstr "Имя файла журнала\t"
+
+msgid "Download timeout, please retry."
+msgstr "Скачивание не уложилось во время, повторите."
+
+msgid "Restoring: overall progress"
+msgstr "Восстановление: общий прогресс"
+
+msgid "0% completed"
+msgstr "Выполнено 0%"
+
+msgid "Congratulations !!!"
+msgstr "Готово!"
+
+msgid "Oops, The restoration seems to have encountered a problem:("
+msgstr "При восстановлении возникла ошибка."
+
+msgid "Initializing the download info"
+msgstr "Подготовка сведений для скачивания"
+
+msgid "Warning: We have detected that the backup contains zero dates '0000-00-00', while NO_ZERO_DATE which forbids zero dates is enabled on the current server, which may cause a restore failure. It is recommended to temporarily disable NO_ZERO_DATE on the server."
+msgstr "Предупреждение: резервная копия содержит нулевые даты '0000-00-00', а на текущем сервере включён режим NO_ZERO_DATE, запрещающий такие даты. Это может привести к ошибке восстановления. Рекомендуется временно отключить NO_ZERO_DATE на сервере."
+
+msgid "Download failed, file not found. The file might has been moved, renamed or deleted. Please verify the file exists and try again."
+msgstr "Файл не найден. Возможно, его перенесли, переименовали или удалили. Проверьте, что он на месте, и повторите."
+
+msgid "Restore function will replace the current site's themes, plugins, uploads, database and/or other content directories with the existing equivalents in the selected backup."
+msgstr "При восстановлении темы, плагины, загруженные файлы, база данных и/или другие каталоги содержимого текущего сайта будут заменены соответствующими данными из выбранной резервной копии."
+
+msgid "The settings are only for manual backup, which won't affect schedule settings."
+msgstr "Эти настройки применяются только к ручному резервному копированию и не влияют на расписание."
+
+msgid "This mode offers a good balance between backup speed and resource usage. It's suitable for most web hosting environments."
+msgstr "Этот режим обеспечивает баланс между скоростью копирования и использованием ресурсов и подходит для большинства хостингов."
+
+msgid "Being subjected to mechanisms of PHP, a scheduled backup task for your site will be triggered only when the site receives at least a visit at any page."
+msgstr "Из-за особенностей PHP задача резервного копирования по расписанию запускается только при посещении одной из страниц сайта."
+
+msgid "In order to execute the scheduled backups properly, please set the DISABLE_WP_CRON constant to false. If you are using an external cron system, simply click 'X' to dismiss this message."
+msgstr "Для корректного выполнения резервного копирования по расписанию установите константу DISABLE_WP_CRON в false. Если используется внешняя система cron, нажмите «X», чтобы скрыть сообщение."
+
+msgid "Calculating the size of files, folder and database timed out. If you continue to receive this error, please go to the plugin settings, uncheck 'Calculate the size of files, folder and database before backing up', save changes, then try again."
+msgstr "Время расчёта размера файлов, папок и базы данных истекло. Если ошибка повторяется, отключите в настройках плагина расчёт размера перед резервным копированием, сохраните изменения и повторите попытку."
+
+msgid "This backup is locked, are you sure to remove it? This backup will be deleted permanently from your hosting (localhost) and remote storages."
+msgstr "Эта резервная копия заблокирована. Удалить её? Копия будет безвозвратно удалена с сервера и из удалённых хранилищ."
+
+msgid "Retrieving the backup(s) information failed while deleting the selected backup(s). Please try again later."
+msgstr "Не удалось получить сведения о выбранных резервных копиях при удалении. Повторите попытку позже."
+
+msgid "The value of 'Chunk Size' can't be empty."
+msgstr "Укажите размер части."
+
+msgid "The value of 'Compress file every' can't be empty."
+msgstr "Укажите частоту сжатия файлов."
+
+msgid "The value of 'DB Copy Count' can't be empty."
+msgstr "Укажите количество копируемых строк базы данных."
+
+msgid "The value of 'DB Replace Count' can't be empty."
+msgstr "Укажите количество заменяемых строк базы данных."
+
+msgid "The value of 'Delay Between Requests' can't be empty."
+msgstr "Укажите задержку между запросами."
+
+msgid "The value of 'Exclude files which are larger than' can't be empty."
+msgstr "Укажите предельный размер исключаемых файлов."
+
+msgid "The value of 'File Copy Count' can't be empty."
+msgstr "Укажите количество копируемых файлов."
+
+msgid "The value of 'Max File Size' can't be empty."
+msgstr "Укажите максимальный размер файла."
+
+msgid "The value of 'Maximum rows of data to be processed per request for restoration' can't be empty."
+msgstr "Укажите максимальное число строк за запрос при восстановлении."
+
+msgid "The value of 'Maximum size of sql file to be imported per request for restoration' can't be empty."
+msgstr "Укажите максимальный размер SQL-файла для импорта за запрос при восстановлении."
+
+msgid "The value of 'Media Files Quantity Processed Per Request' can't be empty."
+msgstr "Укажите количество медиафайлов за запрос."
+
+msgid "The value of 'PHP Scripts Execution Timeout' can't be empty."
+msgstr "Укажите ограничение времени выполнения скриптов PHP."
+
+msgid "The value of 'PHP memory limit for backup' can't be empty."
+msgstr "Укажите ограничение памяти PHP для резервного копирования."
+
+msgid "The value of 'PHP memory limit for restoration' can't be empty."
+msgstr "Укажите ограничение памяти PHP для восстановления."
+
+msgid "The value of 'PHP scripts execution timeout for backup' can't be empty."
+msgstr "Укажите ограничение времени выполнения PHP при резервном копировании."
+
+msgid "The value of 'PHP scripts execution timeout for restore' can't be empty."
+msgstr "Укажите ограничение времени выполнения PHP при восстановлении."
+
+msgid "The value of 'Posts Quantity Processed Per Request' can't be empty."
+msgstr "Укажите количество записей за запрос."
+
+msgid "The value of 'Split a sql file every this size' can't be empty."
+msgstr "Укажите размер разделения SQL-файла."
+
+msgid "The value of 'Staging Memory Limit' can't be empty."
+msgstr "Укажите ограничение памяти для тестовой копии."
+
+msgid "The value of 'The number of files compressed to the backup zip each time' can't be empty."
+msgstr "Укажите количество файлов для сжатия за один раз."
+
+msgid "Warning: Please enter a download block size."
+msgstr "Предупреждение: укажите размер блока скачивания."
+
+msgid "Warning: Please enter an upload block size."
+msgstr "Предупреждение: укажите размер блока загрузки."
+
+msgid "Warning: Root directory is forbidden to set to '/'."
+msgstr "Предупреждение: нельзя указывать '/' в качестве корневого каталога."
+
+msgid "User's email address is required."
+msgstr "Укажите адрес электронной почты пользователя."
+
+msgid "Only letters (except for wpvivid) and numbers are allowed."
+msgstr "Разрешены только буквы и цифры; слово wpvivid использовать нельзя."
+
+msgid "You can not use word 'wpvivid' to comment the post."
+msgstr "Слово 'wpvivid' нельзя использовать в комментарии к записи."
+
+msgid "You can not use word \"wpvivid\" to comment the post."
+msgstr "Слово «wpvivid» нельзя использовать в комментарии к записи."
+
+msgid "Please don't refresh the page while running a scan."
+msgstr "Не обновляйте страницу во время сканирования."
+
+msgid "Clicking the 'Scan' button to find unused images in your media folder. Currently it only scans JPG and PNG images."
+msgstr "Нажмите «Сканировать», чтобы найти неиспользуемые изображения в папке медиафайлов. Сейчас проверяются только изображения JPG и PNG."
+
+msgid "Click 'Export' button to save WPvivid settings on your local computer."
+msgstr "Нажмите «Экспорт», чтобы сохранить настройки Бэкапыча на компьютере."
+
+msgid "Importing the json file can help you set WPvivid's configuration on another wordpress site quickly."
+msgstr "Импорт JSON-файла позволяет быстро настроить Бэкапыч на другом сайте WordPress."
+
+msgid "Choose an export from your computer to import: "
+msgstr "Выберите файл экспорта на компьютере для импорта: "
+
+msgid "Comment the export: "
+msgstr "Комментарий к экспорту: "
+
+msgid "Step One: In the backup list, click the 'Restore' button on the backup you want to restore. This will bring up the restore tab"
+msgstr "Шаг 1: в списке резервных копий нажмите «Восстановить» у нужной копии. Откроется вкладка восстановления."
+
+msgid "Step Two: Choose an option to complete restore, if any"
+msgstr "Шаг 2: при наличии выберите вариант завершения восстановления"
+
+msgid "Step Three: Click 'Restore' button"
+msgstr "Шаг 3: нажмите «Восстановить»"
+
+msgid "How to restore your website from a backup(scheduled, manual, uploaded and received backup)"
+msgstr "Как восстановить сайт из резервной копии (созданной по расписанию, вручную, загруженной или полученной)"
+
+msgid "How to migrate Wordpress site manually to a new domain(site) with WPvivid backup plugin?"
+msgstr "Как вручную перенести сайт WordPress на новый домен с помощью Бэкапыча?"
+
+msgid "1. Download a backup in backups list to your computer."
+msgstr "1. Скачайте резервную копию из списка на компьютер."
+
+msgid "2. Upload the backup to destination site. There are two ways available to use:"
+msgstr "2. Загрузите резервную копию на целевой сайт. Доступны два способа:"
+
+msgid "2.1 Upload the backup to the upload section of WPvivid backup plugin in destination site."
+msgstr "2.1 Загрузите резервную копию через раздел загрузки Бэкапыча на целевом сайте."
+
+msgid "3. Once done, the backup appears in backups list. Then, restore the backup."
+msgstr "3. После этого резервная копия появится в списке. Восстановите её."
+
+msgid "1. Visit Key tab page of WPvivid backup plugin of destination site."
+msgstr "1. Откройте вкладку ключа плагина Бэкапыч на целевом сайте."
+
+msgid "2. Generate a key by clicking Generate button and copy it."
+msgstr "2. Нажмите «Создать», чтобы получить ключ, и скопируйте его."
+
+msgid "3. Go back to this page and paste the key in key box below. Lastly, click Save button."
+msgstr "3. Вернитесь на эту страницу, вставьте ключ в поле ниже и нажмите «Сохранить»."
+
+msgid "Tips: For security reason, please choose an appropriate expiration time for the key."
+msgstr "Совет: в целях безопасности выберите подходящий срок действия ключа."
+
+msgid "In order to allow another site to send a backup to this site, please generate a key below. Once the key is generated, this site is ready to receive a backup from another site. Then, please copy and paste the key in sending site and save it."
+msgstr "Чтобы разрешить другому сайту отправку резервной копии на этот сайт, создайте ключ ниже. После этого скопируйте ключ, вставьте его на отправляющем сайте и сохраните."
+
+msgid "The feature can help you transfer a Wordpress site to a new domain(site). It would be a convenient way to migrate your WP site from dev environment to live server or from old server to the new."
+msgstr "Эта функция помогает перенести сайт WordPress на новый домен, например из среды разработки на рабочий сервер или со старого сервера на новый."
+
+msgid "1. In order to successfully complete the migration, you'd better deactivate 301 redirect plugin, firewall and security plugin, and caching plugin (if they exist) before transferring website."
+msgstr "1. Для успешного переноса рекомендуется заранее отключить плагины перенаправления 301, межсетевого экрана, безопасности и кэширования, если они установлены."
+
+msgid "2. Please migrate website with the manual way when using <strong>Local by Flywheel</strong> environment."
+msgstr "2. При использовании среды <strong>Local by Flywheel</strong> переносите сайт вручную."
+
+msgid "<strong>Tips: </strong>Some web hosts may restrict the connection between the two sites, so you may get a 403 error or unstable connection issue when performing auto migration. In that case, it is recommended to manually transfer the site."
+msgstr "<strong>Совет: </strong>Некоторые хостинги ограничивают соединение между сайтами, что может вызвать ошибку 403 или нестабильное соединение при автоматическом переносе. В этом случае рекомендуется перенести сайт вручную."
+
+msgid "Migration is complete and htaccess file is replaced. In order to successfully complete the migration, you'd better reinstall 301 redirect plugin, firewall and security plugin, and caching plugin if they exist."
+msgstr "Перенос завершён, файл htaccess заменён. Для завершения переноса рекомендуется переустановить плагины перенаправления 301, межсетевого экрана, безопасности и кэширования, если они установлены."
+
+msgid "Click the button to complete website restore or migration"
+msgstr "Нажмите кнопку для завершения восстановления или переноса сайта"
+
+msgid "Absolute path must exist(e.g. /home/username)"
+msgstr "Абсолютный путь должен существовать (например, /home/username)"
+
+msgid "Absolute path must exist(e.g. /var)"
+msgstr "Абсолютный путь должен существовать (например, /var)"
+
+msgid "Name your folder, this folder must be writable for creating backup files."
+msgstr "Укажите имя папки. Она должна быть доступна для записи файлов резервных копий."
+
+msgid "Enter an absolute path and a custom subdirectory (optional) for holding the backups of current website. For example, /home/username/customfolder"
+msgstr "Введите абсолютный путь и, при необходимости, подпапку для хранения резервных копий текущего сайта, например /home/username/customfolder"
+
+msgid "Enter an absolute path and a custom subdirectory (optional) for holding the backups of current website. For example, /var/customfolder/"
+msgstr "Введите абсолютный путь и, при необходимости, подпапку для хранения резервных копий текущего сайта, например /var/customfolder/"
+
+msgid "Enter an existed Bucket to create a custom backup storage directory."
+msgstr "Укажите существующий Bucket для создания каталога резервных копий."
+
+msgid "Enter an existed Space to create a custom backup storage directory."
+msgstr "Укажите существующий Space для создания каталога резервных копий."
+
+msgid "Enter a directory for backups, or leave empty to use the bucket root."
+msgstr "Укажите каталог для резервных копий или оставьте поле пустым для хранения в корне бакета."
+
+msgid "Customize the directory where you want to store backups within the Space."
+msgstr "Укажите каталог для хранения резервных копий внутри Space."
+
+msgid "Amazon S3 Bucket Name(e.g. test)"
+msgstr "Имя Bucket Amazon S3 (например, test)"
+
+msgid "Space Name(e.g. test)"
+msgstr "Имя Space (например, test)"
+
+msgid "Enter a unique alias: e.g. Amazon S3-001"
+msgstr "Введите уникальное название, например Amazon S3-001"
+
+msgid "Enter a unique alias: e.g. DOS-001"
+msgstr "Введите уникальное название, например DOS-001"
+
+msgid "Enter a unique alias: e.g. Dropbox-001"
+msgstr "Введите уникальное название, например Dropbox-001"
+
+msgid "Enter a unique alias: e.g. Google Drive-001"
+msgstr "Введите уникальное название, например Google Drive-001"
+
+msgid "Enter a unique alias: e.g. OneDrive-001"
+msgstr "Введите уникальное название, например OneDrive-001"
+
+msgid "Enter a unique alias: e.g. SFTP-001"
+msgstr "Введите уникальное название, например SFTP-001"
+
+msgid "Enter an unique alias: e.g. FTP-001"
+msgstr "Введите уникальное название, например FTP-001"
+
+msgid "Click the button to connect to Amazon S3 storage and add it to the storage list below."
+msgstr "Нажмите кнопку, чтобы подключить Amazon S3 и добавить его в список хранилищ ниже."
+
+msgid "Click the button to connect to DigitalOcean Spaces storage and add it to the storage list below."
+msgstr "Нажмите кнопку, чтобы подключить DigitalOcean Spaces и добавить его в список хранилищ ниже."
+
+msgid "Click the button to connect to FTP server and add it to the storage list below."
+msgstr "Нажмите кнопку, чтобы подключить FTP-сервер и добавить его в список хранилищ ниже."
+
+msgid "Click the button to connect to SFTP server and add it to the storage list below."
+msgstr "Нажмите кнопку, чтобы подключить SFTP-сервер и добавить его в список хранилищ ниже."
+
+msgid "Uncheck the option to use FTP active mode when transferring files. Make sure the FTP server you are configuring supports the active FTP mode."
+msgstr "Отключите этот параметр для передачи файлов в активном режиме FTP. Убедитесь, что сервер поддерживает активный режим."
+
+msgid "Uncheck this to enable FTP active mode."
+msgstr "Отключите, чтобы использовать активный режим FTP."
+
+msgid "FTP server (server's port 21)"
+msgstr "FTP-сервер (порт сервера 21)"
+
+msgid "Check the option to use Amazon S3 server-side encryption to protect data."
+msgstr "Включите шифрование на стороне сервера Amazon S3 для защиты данных."
+
+msgid "Check the option to use Amazon S3 Standard-Infrequent Access (S3 Standard-IA) storage class for data transfer."
+msgstr "Включите использование класса хранения Amazon S3 Standard-Infrequent Access (S3 Standard-IA) для передачи данных."
+
+msgid "Authentication is done, please continue to enter the storage information, then click 'Add Now' button to save it."
+msgstr "Авторизация выполнена. Введите сведения о хранилище и нажмите «Добавить», чтобы сохранить их."
+
+msgid "To add Dropbox, please get Dropbox authentication first. Once authenticated, you will be redirected to this page, then you can add storage information and save it"
+msgstr "Для добавления Dropbox сначала авторизуйтесь. После возврата на эту страницу укажите сведения о хранилище и сохраните их."
+
+msgid "To add Dropbox, please get Dropbox authentication first. Once authenticated, you will be redirected to this page, then you can add storage information and save it."
+msgstr "Для добавления Dropbox сначала авторизуйтесь. После возврата на эту страницу укажите сведения о хранилище и сохраните их."
+
+msgid "To add Google Drive, please get Google authentication first. Once authenticated, you will be redirected to this page, then you can add storage information and save it"
+msgstr "Для добавления Google Drive сначала авторизуйтесь в Google. После возврата на эту страницу укажите сведения о хранилище и сохраните их."
+
+msgid "To add OneDrive, please get Microsoft authentication first. Once authenticated, you will be redirected to this page, then you can add storage information and save it"
+msgstr "Для добавления OneDrive сначала авторизуйтесь в Microsoft. После возврата на эту страницу укажите сведения о хранилище и сохраните их."
+
+msgid "Highlighted icon illuminates that you have choosed a remote storage to store backups"
+msgstr "Подсвеченный значок означает, что удалённое хранилище выбрано для резервных копий"
+
+msgid "As Amazon S3 and DigitalOcean Space have upgraded their connection methods, please delete the previous connections and re-add your Amazon S3/DigitalOcean Space accounts to make sure the connections work."
+msgstr "Amazon S3 и DigitalOcean Space обновили способы подключения. Удалите прежние подключения и добавьте аккаунты заново, чтобы обеспечить их работу."
+
+msgid "Because Dropbox has upgraded their API on September 30, 2021, the new API is no longer compatible with the previous app's settings. Please re-add your Dropbox storage to ensure that it works properly."
+msgstr "Dropbox обновил API 30 сентября 2021 года; новый API несовместим с прежними настройками приложения. Добавьте хранилище Dropbox заново."
+
+msgid "Are you sure you want to delete all the exported files in the /ImportandExport folder? All the export files in the folder will be permanently deleted."
+msgstr "Удалить все файлы экспорта из папки /ImportandExport? Они будут удалены без возможности восстановления."
+
+msgid "To properly display the imported content, please make sure that the importing and exporting sites have the same environment, for example, same theme or pages built with the same page builder."
+msgstr "Для правильного отображения импортированного содержимого убедитесь, что на исходном и целевом сайтах одинаковое окружение: например, одна тема и один конструктор страниц."
+
+msgid "Details are shown above. The importer will now try again with a different parser..."
+msgstr "Подробности приведены выше. Импорт будет повторён с другим обработчиком..."
+
+msgid "Media Files Quantity Processed Per Request"
+msgstr "Количество медиафайлов за запрос"
+
+msgid "Posts Quantity Processed Per Request"
+msgstr "Количество записей за запрос"
+
+msgid "Set how many media files to process per request. The value should be set depending on your server performance and the recommended value is 100."
+msgstr "Укажите количество медиафайлов за запрос в зависимости от производительности сервера. Рекомендуемое значение — 100."
+
+msgid "Set how many posts to process per request. The value should be set depending on your server performance and the recommended value is 20."
+msgstr "Укажите количество записей за запрос в зависимости от производительности сервера. Рекомендуемое значение — 20."
+
+msgid "Maximum size of the files copied to a staging site. All files larger than this value will be ignored. If you set the value of 0 MB, all files will be copied to a staging site."
+msgstr "Максимальный размер файлов для копирования на тестовый сайт. Более крупные файлы будут пропущены. Значение 0 МБ означает копирование всех файлов."
+
+msgid "A lower value will help speed up the process of creating a staging site. However, if your server has a limit on the number of requests, a higher value is recommended."
+msgstr "Меньшее значение ускоряет создание тестового сайта. Если сервер ограничивает количество запросов, рекомендуется большее значение."
+
+msgid "When checked, this option allows you to keep the current permalink structure when you create a staging site or push a staging site to live."
+msgstr "Этот параметр сохраняет текущую структуру постоянных ссылок при создании тестового сайта или переносе его на рабочий сайт."
+
+msgid "With this option checked, when the image is deleted, the corresponding image url in the database that is not used anywhere on your website will also be deleted."
+msgstr "Если параметр включён, при удалении изображения его URL также будет удалён из базы данных, если он больше нигде на сайте не используется."
+
+msgid "Using the option will ignore the file larger than the certain size in MB when backing up, '0' (zero) means unlimited."
+msgstr "Параметр исключает из резервной копии файлы больше указанного размера в МБ. Значение 0 означает отсутствие ограничения."
+
+msgid "Specify the number of files to be extracted per request. The lower the number is, the slower the restoration, but the lower the chance of a timeout error or restore failure."
+msgstr "Укажите число файлов, извлекаемых за запрос. Чем меньше число, тем медленнее восстановление, но ниже риск превышения времени ожидания или ошибки."
+
+msgid "It is recommended to choose PDO option if pdo_mysql extension is installed on your server, which lets you backup and restore your site faster."
+msgstr "Если на сервере установлено расширение pdo_mysql, рекомендуется выбрать PDO для ускорения резервного копирования и восстановления."
+
+msgid "WPDB option has a better compatibility, but the speed of backup and restore is slower."
+msgstr "Режим WPDB обеспечивает лучшую совместимость, но копирование и восстановление выполняются медленнее."
+
+msgid "PclZip is a much slower but more stable zip method that is included in every WordPress install. WPvivid will automatically switch to PclZip if the ZIP extension is not installed within your PHP."
+msgstr "PclZip — более медленный, но стабильный метод ZIP, входящий в состав WordPress. Бэкапыч автоматически использует PclZip, если расширение ZIP для PHP не установлено."
+
+msgid "Compress Files Every"
+msgstr "Сжимать файлы каждые"
+
+msgid "File Regex"
+msgstr "Регулярное выражение для файлов"
+
+msgid "Junk Size:"
+msgstr "Размер ненужных файлов:"
+
+msgid "Logs Size:"
+msgstr "Размер журналов:"
+
+msgid "Subsite Description"
+msgstr "Описание подсайта"
+
+msgid "Subsite Tables/Folders"
+msgstr "Таблицы и папки подсайта"
+
+msgid "Subsite Title"
+msgstr "Название подсайта"
+
+msgid "Subsite URL"
+msgstr "URL подсайта"
+
+msgid "Mulitsite Support"
+msgstr "Поддержка сети сайтов"
+
+msgid "Web-server disk space in use by WPvivid"
+msgstr "Место на диске веб-сервера, занимаемое Бэкапычем"
+
+msgid "The importing file info"
+msgstr "Сведения об импортируемом файле"
+
+msgid "lsolated Folder Path:"
+msgstr "Путь к папке изолированных файлов:"
+
+msgid "rename directory"
+msgstr "переименовать каталог"
+
+msgid "backups retained"
+msgstr "сохраняемых резервных копий"
+
+msgid "Read Troubleshooting page for faster solutions."
+msgstr "Для быстрого решения проблем ознакомьтесь со страницей устранения неполадок."
+
+msgid "Pro feature: Create a directory for storing the backups of the site"
+msgstr "Функция Pro: создание каталога для хранения резервных копий сайта"
+
+msgid "%s is not created by WPvivid backup plugin."
+msgstr "%s не создан плагином Бэкапыч."
+
+msgid "2.2 Upload the backup with FTP client to backup directory %1$s in destination site, then click the \"%2$s\" button."
+msgstr "2.2 Загрузите резервную копию через FTP-клиент в каталог резервных копий %1$s на целевом сайте, затем нажмите кнопку «%2$s»."
+
+msgid "Access key ID"
+msgstr "Идентификатор ключа доступа"
+
+msgid "Addressing style"
+msgstr "Стиль адресации"
+
+msgid "Backup navigation"
+msgstr "Навигация по резервным копиям"
+
+msgid "Backup schedule will start at a random time between %1$s and %2$s UTC to prevent possible server overload from simultaneous backups of many sites."
+msgstr "Резервное копирование по расписанию начнётся в случайное время между %1$s и %2$s UTC, чтобы избежать возможной перегрузки сервера при одновременном копировании множества сайтов."
+
+msgid "Blogger"
+msgstr "Blogger"
+
+msgid "Bucket name"
+msgstr "Имя бакета"
+
+msgid "Custom (Advanced)"
+msgstr "Пользовательский (для опытных)"
+
+msgid "Delete the /%s folder and all backups in it when deleting WPvivid Backup plugin."
+msgstr "Удалить папку /%s и все резервные копии в ней при удалении плагина Бэкапыч."
+
+msgid "DigitalOcean Spaces"
+msgstr "DigitalOcean Spaces"
+
+msgid "Dropbox"
+msgstr "Dropbox"
+
+msgid "Enable only if your provider supports S3 server-side encryption."
+msgstr "Включайте, только если провайдер поддерживает шифрование S3 на стороне сервера."
+
+msgid "Enable only if your provider supports the S3 Standard-IA storage class."
+msgstr "Включайте, только если провайдер поддерживает класс хранения S3 Standard-IA."
+
+msgid "Enter a unique alias: e.g. S3-001"
+msgstr "Введите уникальное название, например S3-001"
+
+msgid "Enter the HTTPS endpoint and signing region supplied by your provider. For AWS automatic detection, leave both empty. Choose the addressing style required by your provider. Signature V4 is used."
+msgstr "Введите HTTPS-адрес сервиса и регион подписи, предоставленные провайдером. Для автоматического определения AWS оставьте оба поля пустыми. Выберите стиль адресации, требуемый провайдером. Используется Signature V4."
+
+msgid "Enter the access key ID provided by your storage provider."
+msgstr "Введите идентификатор ключа доступа, предоставленный провайдером хранилища."
+
+msgid "Enter the name of an existing bucket."
+msgstr "Введите имя существующего бакета."
+
+msgid "Enter the secret access key provided by your storage provider."
+msgstr "Введите секретный ключ доступа, предоставленный провайдером хранилища."
+
+msgid "The backups will be uploaded to %s directory."
+msgstr "Резервные копии будут загружены в каталог %s."
+
+msgid "The connection is ok. Now you can transfer the site <strong>%1$s</strong> to the site <strong>%2$s</strong>"
+msgstr "Соединение установлено. Теперь можно перенести сайт <strong>%1$s</strong> на сайт <strong>%2$s</strong>"
+
+msgid "Number of DB rows, that are copied within one ajax query. The higher value makes the database copy process faster. \r\n                Please try a high value to find out the highest possible value. If you encounter timeout errors, try lower values until no \r\n                more errors occur."
+msgstr "Количество строк базы данных, копируемых за AJAX-запрос. Увеличение ускоряет копирование. Подберите максимальное значение; при превышении времени ожидания уменьшайте его до исчезновения ошибок."
+
+msgid "Number of DB rows, that are processed within one ajax query. The higher value makes the DB replacement process faster. \r\n                If timeout erros occur, decrease the value because this process consumes a lot of memory."
+msgstr "Количество строк базы данных, обрабатываемых за AJAX-запрос. Увеличение ускоряет замену. При превышении времени ожидания уменьшите значение: процесс потребляет много памяти."
+
+msgid "Number of files to copy that will be copied within one ajax request. The higher value makes the file copy process faster. \r\n                Please try a high value to find out the highest possible value. If you encounter timeout errors, try lower values until no more errors occur."
+msgstr "Количество файлов, копируемых за AJAX-запрос. Увеличение ускоряет копирование. Подберите максимальное значение; при превышении времени ожидания уменьшайте его до исчезновения ошибок."
+
+msgid "Adjust this value to apply for a temporary PHP memory limit for the plugin to create a staging site. \r\n                We set this value to 256M by default. Increase the value if you encounter a memory exhausted error. Note: some \r\n                web hosting providers may not support this."
+msgstr "Временное ограничение памяти PHP для создания тестового сайта. По умолчанию — 256M. Увеличьте значение при ошибке нехватки памяти. Некоторые хостинги могут не поддерживать этот параметр."
+
+msgid "The time-out is not your server PHP time-out. With the execution time exhausted, our plugin will shut down the progress of \r\n                creating a staging site. If the progress  encounters a time-out, that means you have a medium or large sized website. Please try to \r\n                scale the value bigger."
+msgstr "Это ограничение времени отличается от ограничения PHP на сервере. По истечении времени плагин остановит создание тестового сайта. Если время истекает при создании копии среднего или большого сайта, увеличьте значение."
+
+msgid "Exported files will be temporarily stored in %s directory"
+msgstr "Экспортированные файлы будут временно храниться в каталоге %s"
+
+msgid "Imported files will be temporarily stored in %s directory"
+msgstr "Импортированные файлы будут временно храниться в каталоге %s"
+
+msgid "Example:"
+msgstr "Пример:"
+
+msgid "FTP"
+msgstr "FTP"
+
+msgid "Failed to scan %s backup zips. The zips may have been corrupted during creation or download. Please check the zips."
+msgstr "Не удалось просканировать ZIP-архивы резервной копии %s. Возможно, они были повреждены при создании или загрузке. Проверьте архивы."
+
+msgid "Files are unzipped every PHP request"
+msgstr "Файлов распаковывается за каждый запрос PHP"
+
+msgid "Google Drive"
+msgstr "Google Drive"
+
+msgid "HTTPS endpoint"
+msgstr "HTTPS-адрес сервиса"
+
+msgid "High (Accelerated)"
+msgstr "Высокий (ускоренный)"
+
+msgid "In order to use this function, please install a %1$sWordPress SMTP plugin%2$s of your preference and configure your SMTP server first. This is because WordPress uses the PHP Mail function to send its emails by default, which is not supported by many hosts and can cause issues if it is not set properly."
+msgstr "Чтобы использовать эту функцию, сначала установите подходящий %1$sSMTP-плагин для WordPress%2$s и настройте SMTP-сервер. По умолчанию WordPress отправляет письма с помощью функции PHP Mail, которую многие хостинги не поддерживают; её неправильная настройка может привести к проблемам."
+
+msgid "Low (Balanced)"
+msgstr "Низкий (сбалансированный)"
+
+msgid "MainWP"
+msgstr "MainWP"
+
+msgid "Microsoft OneDrive"
+msgstr "Microsoft OneDrive"
+
+msgid "Mid (Standard)"
+msgstr "Средний (стандартный)"
+
+msgid "S3-compatible storage"
+msgstr "S3-совместимое хранилище"
+
+msgid "SFTP"
+msgstr "SFTP"
+
+msgid "Secret access key"
+msgstr "Секретный ключ доступа"
+
+msgid "Signing region"
+msgstr "Регион подписи"
+
+msgid "Test the connection and add this storage to the list below."
+msgstr "Проверьте подключение и добавьте это хранилище в список ниже."
+
+msgid "The upload has completed."
+msgstr "Загрузка завершена."
+
+msgid "There is no path for remote storage, please set it up first."
+msgstr "Путь к удалённому хранилищу не задан. Сначала настройте его."
+
+msgid "Tips: Click the button below to scan all uploaded or received backups in directory %s."
+msgstr "Совет: нажмите кнопку ниже, чтобы просканировать все загруженные или полученные резервные копии в каталоге %s."
+
+msgid "Warning: Unable to set %s backup schedule"
+msgstr "Предупреждение: не удалось настроить расписание резервного копирования %s"
+
+msgid "region.digitaloceanspaces.com"
+msgstr "region.digitaloceanspaces.com"
+
+msgid "rows"
+msgstr "строк"
+
+msgid " < Pre page"
+msgstr " < Предыдущая страница"
+
+msgid " < Pre page "
+msgstr " < Предыдущая страница "
+
+msgid " Next page >"
+msgstr " Следующая страница >"
+
+msgid " Next page > "
+msgstr " Следующая страница > "
+
+msgid "- Select -"
+msgstr "- Выберите -"
+
+msgid "&mdash; Select &mdash;"
+msgstr "&mdash; Выберите &mdash;"
+
+msgid " times when encountering a time-out error"
+msgstr " раз при превышении времени ожидания"
+
+msgid "The log directory is invalid or unavailable. Please restore valid log directory settings before continuing."
+msgstr "Каталог журналов недействителен или недоступен. Исправьте настройки каталога, прежде чем продолжить."
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Staging"
+msgstr "Тестовая копия"
+
+msgid "WPvivid Backup Plugin"
+msgstr "Бэкапыч"
+
+msgid "WPvivid Snapshot"
+msgstr "Снимки Бэкапыча"
+
+msgid "Unknown error."
+msgstr "Неизвестная ошибка."
+
+msgid "Dismiss this notice."
+msgstr "Скрыть сообщение."
+
+msgid "Backup error: %1$s, task id: %2$s. Please switch to the %3$sWebsite Info%4$s page to send us the debug information."
+msgstr "Ошибка резервного копирования: %1$s, ID задачи: %2$s. Перейдите на страницу %3$sИнформация о сайте%4$s, чтобы отправить нам диагностическую информацию."
+
+msgid "Backup failed, it seems due to insufficient server resource or hitting server limit. Please navigate to Settings > Advanced > %1$soptimization mode for web hosting/shared hosting%2$s to enable it and try again."
+msgstr "Резервное копирование не удалось, вероятно, из-за нехватки ресурсов или ограничений сервера. Перейдите в Настройки > Дополнительно > %1$sрежим оптимизации для виртуального хостинга%2$s, включите его и повторите попытку."
+
+msgid "Backup failed, it seems due to insufficient server resource or hitting server limit. Please switch to the %1$sWebsite Info%2$s page to send us the debug information."
+msgstr "Резервное копирование не удалось, вероятно, из-за нехватки ресурсов или ограничений сервера. Перейдите на страницу %1$sИнформация о сайте%2$s, чтобы отправить нам диагностическую информацию."
+
+msgid "%1$d backup task finished. Please switch to the %2$sLog%3$s page to check the details."
+msgid_plural "%1$d backup tasks finished. Please switch to the %2$sLog%3$s page to check the details."
+msgstr[0] "Завершена %1$d задача резервного копирования. Подробности см. на странице %2$sЖурнал%3$s."
+msgstr[1] "Завершены %1$d задачи резервного копирования. Подробности см. на странице %2$sЖурнал%3$s."
+msgstr[2] "Завершено %1$d задач резервного копирования. Подробности см. на странице %2$sЖурнал%3$s."
+
+msgid "%1$d backup task failed. Please switch to the %2$sLog%3$s page to send us the debug information."
+msgid_plural "%1$d backup tasks failed. Please switch to the %2$sLog%3$s page to send us the debug information."
+msgstr[0] "Не выполнена %1$d задача резервного копирования. Перейдите на страницу %2$sЖурнал%3$s, чтобы отправить нам диагностическую информацию."
+msgstr[1] "Не выполнены %1$d задачи резервного копирования. Перейдите на страницу %2$sЖурнал%3$s, чтобы отправить нам диагностическую информацию."
+msgstr[2] "Не выполнено %1$d задач резервного копирования. Перейдите на страницу %2$sЖурнал%3$s, чтобы отправить нам диагностическую информацию."
+
+msgid "Warning: The access key for S3 storage is required."
+msgstr "Предупреждение: укажите ключ доступа к S3-хранилищу."
+
+msgid "Warning: The storage secret key is required."
+msgstr "Предупреждение: укажите секретный ключ хранилища."
+
+msgid "Warning: A Bucket name is required."
+msgstr "Предупреждение: укажите имя бакета."
+
+msgid "Warning: A directory name is required."
+msgstr "Предупреждение: укажите имя каталога."
+
+msgid "Warning: Enter an HTTPS endpoint hostname and a valid signing region, or leave both empty."
+msgstr "Предупреждение: укажите HTTPS endpoint и корректный регион подписи либо оставьте оба поля пустыми."
+
+msgid "Warning: Invalid S3 addressing style."
+msgstr "Предупреждение: выбран неверный стиль адресации S3."
+
+msgid "You have successfully updated the account information of your remote storage."
+msgstr "Настройки удалённого хранилища успешно обновлены."
+
+msgid "Check the HTTPS endpoint, TLS support and network connection. If your provider requires a different addressing style, try Path-style instead of Virtual-hosted or vice versa."
+msgstr "Проверьте HTTPS endpoint, поддержку TLS и сетевое соединение. Если поставщику требуется другой стиль адресации, попробуйте Path-style вместо Virtual-hosted или наоборот."
+
+msgid "%1$s of %2$s"
+msgstr "%1$s из %2$s"
+
+msgid "Additional Files/Folders"
+msgstr "Дополнительные файлы и папки"
+
+msgid "Additional Files/Folders Will Be Backed Up"
+msgstr "Дополнительные файлы и папки, которые будут скопированы"
+
+msgid "Admin URL:"
+msgstr "Адрес админки:"
+
+msgid "Are you sure you want to create a snapshot now?"
+msgstr "Создать снимок базы данных сейчас?"
+
+msgid "Backup log"
+msgstr "Журнал копирования"
+
+msgid "Check All"
+msgstr "Выбрать все"
+
+msgid "Checking where images are used: pages, fields, settings, widgets and theme files."
+msgstr "Проверяем, где используются картинки: страницы, поля, настройки, виджеты и файлы темы."
+
+msgid "Choose Database to Install the Fresh Install"
+msgstr "База данных для чистой установки"
+
+msgid "Cloud authorization is unavailable in this fork."
+msgstr "Подключение к этому облаку в Бэкапыче недоступно."
+
+msgid "Dropbox authorization is unavailable in this fork."
+msgstr "Подключение к Dropbox в Бэкапыче недоступно."
+
+msgid "Coming soon"
+msgstr "Раздел ещё не готов"
+
+msgid "Create Time:"
+msgstr "Создана:"
+
+msgid "Update Time:"
+msgstr "Обновлена:"
+
+msgid "Custom Table Prefix, By default:"
+msgstr "Свой префикс таблиц, по умолчанию:"
+
+msgid "DB Name"
+msgstr "Имя базы данных"
+
+msgid "DB Username"
+msgstr "Пользователь базы данных"
+
+msgid "Database Host"
+msgstr "Сервер базы данных"
+
+msgid "Database Name:"
+msgstr "База данных:"
+
+msgid "Database Will Be Copied"
+msgstr "Будет скопирована база данных"
+
+msgid "Directory to Install the Fresh Install"
+msgstr "Папка для чистой установки"
+
+msgid "Directory:"
+msgstr "Папка:"
+
+msgid "Empty Excluded Files/Folders"
+msgstr "Очистить список исключений"
+
+msgid "Empty Included Files/Folders"
+msgstr "Очистить список добавленного"
+
+msgid "Enter a"
+msgstr "Введите для типа"
+
+msgid "ID.(optional)"
+msgstr "номер (необязательно)"
+
+msgid "title.(optional)"
+msgstr "заголовок (необязательно)"
+
+msgid "Exclude Additional Files/Folders"
+msgstr "Исключить дополнительные файлы и папки"
+
+msgid "Exclude Files/Folders"
+msgstr "Исключить файлы и папки"
+
+msgid "Excluded Files/Folders/File Types"
+msgstr "Исключённые файлы, папки и типы файлов"
+
+msgid "localhost"
+msgstr "localhost"
+
+msgid "Files & Folders Will Be Copied"
+msgstr "Будут скопированы файлы и папки"
+
+msgid "Files and folders not included in the last backup: %d."
+msgstr "В последнюю копию не вошли файлы и папки: %d."
+
+msgid "Files that could not be moved to isolation: %d. They were left in place. Check the folder permissions and whether files with the same names are already isolated."
+msgstr "Не удалось перенести в изоляцию файлов: %d. Они остались на месте. Проверьте права на папки и нет ли в изоляции файлов с такими же именами."
+
+msgid "Files that could not be restored: %d. They remain in isolation. Most often a new file with the same name already exists in the uploads folder."
+msgstr "Не удалось вернуть файлов: %d. Они остаются в изоляции. Чаще всего в папке загрузок уже есть новый файл с таким же именем."
+
+msgid "Folder Tree View"
+msgstr "Дерево папок"
+
+msgid "Tree View"
+msgstr "Дерево папок"
+
+msgid "Tree Viewer"
+msgstr "Дерево папок"
+
+msgid "Get Support on Forum"
+msgstr "Форум поддержки"
+
+msgid "Support"
+msgstr "Поддержка"
+
+msgid "Hold Ctrl and click to select several files or folders."
+msgstr "Чтобы выбрать несколько файлов или папок, удерживайте Ctrl и нажимайте на них."
+
+msgid "Home URL:"
+msgstr "Адрес сайта:"
+
+msgid "Home Url:"
+msgstr "Адрес сайта:"
+
+msgid "If you need any help with our plugin, start a thread on the plugin support forum and we will respond shortly."
+msgstr "Если нужна помощь с плагином, создайте тему на форуме поддержки."
+
+msgid "Include Files/Folders"
+msgstr "Добавить файлы и папки"
+
+msgid "Live Site Staging:"
+msgstr "Тестовая копия рабочего сайта:"
+
+msgid "Live Site URL:"
+msgstr "Адрес рабочего сайта:"
+
+msgid "Note: Please don't refresh the page while creating a fresh install."
+msgstr "Не обновляйте страницу, пока создаётся чистая установка."
+
+msgid "Password"
+msgstr "Пароль"
+
+msgid "Prev step"
+msgstr "Назад"
+
+msgid "Refresh"
+msgstr "Обновить"
+
+msgid "Resume"
+msgstr "Продолжить"
+
+msgid "Scheduled backup was not created (%1$s): %2$s"
+msgstr "Копия по расписанию не создана (%1$s): %2$s"
+
+msgid "Scheduled backup was not created: %s"
+msgstr "Копия по расписанию не создана: %s"
+
+msgid "Site Name:"
+msgstr "Название:"
+
+msgid "Site Time: "
+msgstr "Время сайта: "
+
+msgid "Start Export"
+msgstr "Начать экспорт"
+
+msgid "Start time:"
+msgstr "Время запуска:"
+
+msgid "site time zone: %s; not used for a custom interval"
+msgstr "часовой пояс сайта: %s; для своего интервала не действует"
+
+msgid "Table Prefix:"
+msgstr "Префикс таблиц:"
+
+msgid "Tables In The Wordpress Database"
+msgstr "Таблицы базы данных WordPress"
+
+msgid "Test Connection"
+msgstr "Проверить подключение"
+
+msgid "The Password of the Database Username"
+msgstr "Пароль пользователя базы данных"
+
+msgid "The backup folder is open: anyone who learns a file name can download a copy of the site."
+msgstr "Папка с копиями открыта: любой, кто узнает имя файла, скачает копию сайта."
+
+msgid "The backup starts at the chosen time, in the time zone of the site."
+msgstr "Копия создаётся в выбранное время по часовому поясу сайта."
+
+msgid "The backup was stopped: table %1$s could not be read completely. %2$s"
+msgstr "Копирование остановлено: таблицу %1$s не удалось прочитать целиком. %2$s"
+
+msgid "The check of where images are used could not be completed, so no image is reported as unused. Please try again."
+msgstr "Не удалось до конца проверить, где используются картинки, поэтому ни одна не названа неиспользуемой. Повторите проверку."
+
+msgid "The database file could not be saved. Check the folder permissions and free disk space."
+msgstr "Не удалось сохранить файл базы данных. Проверьте права на папку и свободное место на диске."
+
+msgid "The database was not replaced, the site keeps its previous data. Files from the backup have already been restored."
+msgstr "База данных не заменена, сайт работает на прежних данных. Файлы из копии уже восстановлены."
+
+msgid "The file could not be restored: %s. Check the folder permissions and free disk space."
+msgstr "Не удалось восстановить файл: %s. Проверьте права на папку и свободное место на диске."
+
+msgid "The files could not be deleted. Check the folder permissions."
+msgstr "Не удалось удалить файлы. Проверьте права на папку."
+
+msgid "The previous restore was interrupted. The theme and plugins have been switched back on, the database has not been changed. Please check the site and run the restore again."
+msgstr "Прошлое восстановление прервалось. Тема и плагины снова включены, база данных не изменена. Проверьте сайт и запустите восстановление ещё раз."
+
+msgid "The restoration has been successfully completed."
+msgstr "Восстановление успешно завершено."
+
+msgid "The scan results are out of date. Please scan the website again before isolating images."
+msgstr "Результаты проверки устарели. Перед изоляцией картинок проверьте сайт ещё раз."
+
+msgid "The server ignores the .htaccess file. Add this rule to the nginx configuration of the site or ask your hosting provider to do it:"
+msgstr "Сервер не учитывает файл .htaccess. Добавьте это правило в настройки nginx для сайта или попросите об этом хостинг:"
+
+msgid "The settings file wp-config.php of the test copy could not be prepared, the copy was not created."
+msgstr "Не удалось подготовить файл wp-config.php для тестовой копии, копия не создана."
+
+msgid "The size of each download block. Reduce this value if you experience timeouts during file downloads."
+msgstr "Размер части при скачивании. Уменьшите, если скачивание обрывается по времени."
+
+msgid "The size of each upload block. Reduce this value if you experience timeouts during file uploads."
+msgstr "Размер части при загрузке. Уменьшите, если загрузка обрывается по времени."
+
+msgid "Themes And Plugins"
+msgstr "Темы и плагины"
+
+msgid "Title"
+msgstr "Заголовок"
+
+msgid "Won't back up any files or folders if uncheck this."
+msgstr "Снимите отметку, чтобы не копировать файлы и папки."
+
+msgid "Won't back up any tables or additional databases if uncheck this."
+msgstr "Снимите отметку, чтобы не копировать таблицы и дополнительные базы."
+
+msgid "Wordpress Core"
+msgstr "Ядро WordPress"
+
+msgid "all folders/files in root directory of your website except for Wordpress core folders/files."
+msgstr "все файлы и папки в корне сайта, кроме файлов ядра WordPress."
+
+msgid "calculating"
+msgstr "считаем"
+
+msgid "everything in wp-content except for the themes, plugins and uploads folders."
+msgstr "всё в wp-content, кроме папок themes, plugins и uploads."
+
+msgid "includes all folders of plugins."
+msgstr "все папки плагинов."
+
+msgid "includes all folders of themes."
+msgstr "все папки тем."
+
+msgid "includes images, videos, and any other files such as PDF documents, MS Word docs, and GIFs."
+msgstr "картинки, видео и остальные файлы: PDF, документы Word, GIF."
+
+msgid "the wp-admin and wp-includes folders and all other essential files."
+msgstr "папки wp-admin и wp-includes и остальные нужные файлы."
+
+msgid "optional):"
+msgstr "необязательно):"
+
+msgid "size:"
+msgstr "размер:"
+
+msgid "times when encountering a time-out error"
+msgstr "раз при превышении времени ожидания"
+
+msgid "Бэкапыч"
+msgstr "Бэкапыч"
+
+msgid "Extracting file:"
+msgstr "Распаковка файла:"
+
+msgid "Extracting Files:"
+msgstr "Распаковка файлов:"
+
+msgid "Cleaning folder:"
+msgstr "Очистка папки:"
+
+msgid "Importing sql file:"
+msgstr "Загрузка файла базы данных: "
+
+msgid " Replaced row: "
+msgstr " Обработано строк: "
+
+msgid "Importing sql file table: "
+msgstr "Обработка таблицы: "
+
+msgid "Restored rows could not be saved."
+msgstr "Не удалось сохранить восстановленные строки."
+
+msgid "A database archive entry was not extracted successfully."
+msgstr "Не удалось распаковать файл базы данных из архива."
+
+msgid "Sql file not found."
+msgstr "Файл базы данных не найден."
+
+msgid "file not found. file name:"
+msgstr "Файл не найден: "
+
+msgid "The database file in the backup is incomplete: "
+msgstr "Файл базы данных в копии неполный: "
+
+msgid "The database file in the backup is damaged: the table prefix is missing."
+msgstr "Файл базы данных в копии повреждён: не указан префикс таблиц."
+
+msgid "The backup contains an invalid table description."
+msgstr "В копии неверное описание таблицы."
+
+msgid "The backup contains an invalid row."
+msgstr "В копии есть неверная строка данных."
+
+msgid " could not be created."
+msgstr " не создана."
+
+msgid "Rows of table "
+msgstr "Строки таблицы "
+
+msgid " could not be restored."
+msgstr " не восстановлены."
+
+msgid " could not be read."
+msgstr " не читается."
+
+msgid "A site address or prefix could not be replaced. "
+msgstr "Не удалось заменить адрес сайта или префикс. "
+
+msgid "The site address could not be written to the restored database. "
+msgstr "Не удалось записать адрес сайта в восстановленную базу. "
+
+msgid "Getting table status failed. "
+msgstr "Не удалось получить список таблиц. "
+
+msgid "No temporary restore tables found."
+msgstr "Восстановленные таблицы не найдены."
+
+msgid "A restored table is missing: "
+msgstr "Не хватает восстановленной таблицы: "
+
+msgid "Failed to replace the site tables, the previous data has been kept. Error:"
+msgstr "Не удалось заменить таблицы сайта, прежние данные сохранены. Ошибка: "
+
+msgid "The previous data has been returned."
+msgstr "Прежние данные возвращены."
+
+msgid "The previous tables are kept with the prefix "
+msgstr "Прежние таблицы сохранены с префиксом "
+
+msgid "The site settings in the backup are incomplete. The current data has been kept."
+msgstr "Настройки сайта в копии неполные. Текущие данные сохранены."
+
+msgid "There are no users in the backup. The current data has been kept."
+msgstr "В копии нет пользователей. Текущие данные сохранены."
+
+msgid "Restored table "
+msgstr "Восстановленная таблица "
+
+msgid " cannot be read: "
+msgstr " не читается: "
+
+msgid "The site settings cannot be read after the restore."
+msgstr "После восстановления не читаются настройки сайта."
+
+msgid "Invalid temporary restore identifier."
+msgstr "Неверная метка восстановления. Запустите восстановление заново."
+
+msgid "This file type cannot be restored to the wp-content directory. Please check the backup components or contact support for assistance."
+msgstr "Файлы этого вида нельзя восстановить в папку wp-content. Проверьте состав копии."
+
+msgid "This file type cannot be restored to the root directory. Please check the backup components or contact support for assistance."
+msgstr "Файлы этого вида нельзя восстановить в корень сайта. Проверьте состав копии."
+
+msgid "The backup has an unsupported directory structure. Please use a newer backup or contact support for assistance."
+msgstr "Состав папок в копии не поддерживается. Возьмите более новую копию."
+
+msgid "The backup type could not be recognized. Please upload a valid WPvivid backup file or contact support for assistance."
+msgstr "Вид копии не распознан. Загрузите архив, созданный Бэкапычем."
+
+msgid "The backup package information is missing or corrupted. Please try uploading the backup file again or contact support for assistance."
+msgstr "Сведения о копии в архиве отсутствуют или повреждены. Загрузите архив ещё раз."
+
+msgid "This backup type is not supported for restore. Please upload a valid backup or contact support for assistance."
+msgstr "Копии этого вида не восстанавливаются. Загрузите другой архив."
+
+msgid "The backup is missing path information. Please upload a valid backup file or contact support for assistance."
+msgstr "В копии нет сведений о папках. Загрузите другой архив."
+
+msgid "The file type does not match its restore location. Please create a new backup or contact support for assistance."
+msgstr "Вид файлов не совпадает с местом восстановления. Создайте новую копию."
+
+msgid "Unable to determine the uploads directory. Please check your uploads settings or contact support for assistance."
+msgstr "Не удалось определить папку загрузок. Проверьте её настройки."
+
+msgid "The restore path is not supported. Please use a newer backup or contact support for assistance."
+msgstr "Папка восстановления не поддерживается. Возьмите более новую копию."
+
+msgid "Could not extract backup part "
+msgstr "Не удалось распаковать часть копии "
+
+msgid "backup not found"
+msgstr "Копия не найдена."
+
+msgid "No files are available for the selected restore version."
+msgstr "Для этой копии нет файлов."
+
+msgid "create db uid failed"
+msgstr "Не удалось подготовить восстановление базы данных."
+
+msgid "Unknown database restore error"
+msgstr "Неизвестная ошибка восстановления базы данных"
+
+msgid "Restore failed. "
+msgstr "Восстановление не выполнено. "
+
+msgid "Error Info:"
+msgstr "Ошибка: "
+
+msgid "Memory exhausted during restoring.."
+msgstr "Во время восстановления закончилась память."
+
+msgid "Restore must-use plugin "
+msgstr "Ошибка обязательного плагина "
+
+msgid " error.Plugin require file not found.."
+msgstr ": не найден нужный ему файл."
+
+msgid "Sql file importing time out."
+msgstr "Загрузка базы данных не уложилась в отведённое время."
+
+msgid "File extracting time out."
+msgstr "Распаковка файлов не уложилась в отведённое время."
+
+msgid "Restoring time out."
+msgstr "Восстановление не уложилось в отведённое время."
+
+msgid "Visit Site"
+msgstr "Открыть сайт"
+
+msgid "The restoration is almost complete, but there is a little bit job to do."
+msgstr "Восстановление почти завершено, осталось одно действие."
+
+msgid "Upload file failed."
+msgstr "Не удалось загрузить файл."
+
+msgid "The backup is not created by WPvivid backup plugin."
+msgstr "Этот архив создан не Бэкапычем."
+
+msgid "Failed to post file name."
+msgstr "Не получено имя файла."
+
+msgid "Invalid file name."
+msgstr "Недопустимое имя файла."
+
+msgid "File type is not allowed."
+msgstr "Файлы этого вида загружать нельзя."
+
+msgid "The uploading backup already exists in Backups list."
+msgstr "Эта копия уже есть в списке."
+
+msgid "Failed to get local storage directory."
+msgstr "Не удалось найти папку с копиями."
+
+msgid "tables not found."
+msgstr "Таблицы не найдены."
+
+msgid "Incomplete merged backup archive."
+msgstr "Архив копии неполный."
+
+msgid "Cannot read merged backup archive: "
+msgstr "Не читается архив копии: "
+
+msgid "Missing merged backup part: "
+msgstr "В копии нет части: "
+
+msgid "Merged backup is missing one or more parts."
+msgstr "В копии не хватает частей."
+
+msgid "Failed to add zip files."
+msgstr "Не удалось добавить файлы в архив."
+
+msgid "We have detected that this backup is either corrupted or incomplete. Please make sure your server disk space is sufficient then create a new backup. In order to successfully back up/restore a website, the amount of free server disk space needs to be at least twice the size of the website"
+msgstr "Копия повреждена или неполна. Проверьте свободное место на диске и создайте новую: свободного места нужно не меньше двух размеров сайта."
+
+msgid "Task timed out (WebHosting)."
+msgstr "Копирование не уложилось в отведённое сервером время."
+
+msgid "Task cancelled."
+msgstr "Задание отменено."
+
+msgid "create snapshot failed"
+msgstr "Не удалось создать снимок."
+
+msgid "Creating the snapshot failed."
+msgstr "Не удалось создать снимок."
+
+msgid "Creating a snapshot."
+msgstr "Создаём снимок."
+
+msgid "Create snapshot completed."
+msgstr "Снимок создан."
+
+msgid "Creating snapshot task not found."
+msgstr "Задание на создание снимка не найдено."
+
+msgid "Restoring snapshot task not found."
+msgstr "Задание на восстановление снимка не найдено."
+
+msgid "Invalid snapshot ID."
+msgstr "Неверный номер снимка."
+
+msgid "Failed to retrieve list of database tables."
+msgstr "Не удалось получить список таблиц."
+
+msgid "Failed to retrieve snapshot tables."
+msgstr "Не удалось получить таблицы снимка."
+
+msgid "Permission denied."
+msgstr "Недостаточно прав."
+
+msgid "A site path is required."
+msgstr "Укажите папку сайта."
+
+msgid "A table prefix is required."
+msgstr "Укажите префикс таблиц."
+
+msgid "A folder with the same name already exists in website's root directory."
+msgstr "В корне сайта уже есть папка с таким именем."
+
+msgid "The directory where the staging site will be installed is not writable. Please set the permissions of the directory to 755 then try it again."
+msgstr "В папку для тестовой копии нельзя записывать. Поставьте для неё права 755 и повторите."
+
+msgid "The table prefix already exists."
+msgstr "Такой префикс таблиц уже занят."
+
+msgid "Failed to retrieve the table information for the database. Please try again."
+msgstr "Не удалось получить сведения о таблицах. Повторите попытку."
+
+msgid "Staging task not found."
+msgstr "Задание на создание тестовой копии не найдено."
+
+msgid "task time out."
+msgstr "Задание не уложилось в отведённое время."
+
+msgid "Task interrupted. Please hold on. We are starting a retry."
+msgstr "Задание прервалось, повторяем."
+
+msgid "Admin URL"
+msgstr "Адрес админки"
+
+msgid "Login URL"
+msgstr "Адрес входа"
+
+msgid "Uploads root"
+msgstr "Корень папки загрузок"
+
+msgid "Scanning files from posts"
+msgstr "Проверяем картинки в записях"
+
+msgid "scan upload files finished"
+msgstr "Проверка записей завершена"
+
+msgid "Scanning upload folder."
+msgstr "Проверяем папку загрузок."
+
+msgid "Scanning upload folder:"
+msgstr "Проверяем папку загрузок: "
+
+msgid " files have been scanned in "
+msgstr " файлов проверено из "
+
+msgid "scanning files finished"
+msgstr "Проверка файлов завершена"
+
+msgid "Invalid file list."
+msgstr "Неверный список файлов."
+
+msgid "The DOM extension for PHP is not installed."
+msgstr "На сервере не установлено расширение DOM для PHP."
+
+msgid "The activated plugins and themes will be copied to a fresh site by default. A Child theme must be copied if it exists."
+msgstr "Активные плагины и темы по умолчанию копируются на новый сайт. Дочернюю тему, если она есть, копируйте обязательно."
+
+msgid "If the staging site and the live site have the same version of WordPress. Then it is not necessary to copy the WordPress core files to the live site."
+msgstr "Если версии WordPress на тестовой копии и рабочем сайте одинаковы, файлы ядра копировать не нужно."
+
+msgid "It is recommended to copy all tables of the database to the live site."
+msgstr "На рабочий сайт лучше копировать все таблицы базы данных."
+
+msgid "The activated plugins and themes will be copied to the live site by default. The Child theme must be copied if it exists"
+msgstr "Активные плагины и темы по умолчанию копируются на рабочий сайт. Дочернюю тему, если она есть, копируйте обязательно."
+
+msgid "Images and media files are stored in the Uploads directory by default. All files are copied to the live site by default. You can exclude folders you do not want to copy."
+msgstr "Картинки и другие файлы лежат в папке uploads и по умолчанию копируются на рабочий сайт. Ненужные папки можно исключить."
+
+msgid "These are the essential files for creating a staging site."
+msgstr "Эти файлы обязательны для тестовой копии."
+
+msgid "The tables created by WordPress are required for the staging site. Database tables created by themes or plugins are optional."
+msgstr "Таблицы WordPress обязательны для тестовой копии, таблицы тем и плагинов — по желанию."
+
+msgid "The activated plugins and themes will be copied to a staging site by default. A Child theme must be copied if it exists."
+msgstr "Активные плагины и темы по умолчанию копируются в тестовую копию. Дочернюю тему, если она есть, копируйте обязательно."
+
+msgid "Images and media files are stored in the Uploads directory by default. All files are copied to the staging site by default. You can exclude folders you do not want to copy."
+msgstr "Картинки и другие файлы лежат в папке uploads и по умолчанию копируются в тестовую копию. Ненужные папки можно исключить."
+
+msgid "Retriving(remote storage to web server)"
+msgstr "Получаем из облака на сервер"
+
+msgid "To lock the backup, the backup can only be deleted manually"
+msgstr "Закреплённую копию можно удалить только вручную"
+
+msgid "Wordpress Backup Report"
+msgstr "Отчёт о резервном копировании"
+
+msgid "All Files (Exclude Database)"
+msgstr "Все файлы без базы данных"
+
+msgid "Entire Website"
+msgstr "Весь сайт"
+
+msgid " - By WPvivid Backup Plugin"
+msgstr " — Бэкапыч"
+
+msgid "The database in this backup is encrypted. The plugin cannot decrypt it."
+msgstr "База данных в этой копии зашифрована, плагин не может её расшифровать."
+
+msgid "%s item"
+msgid_plural "%s items"
+msgstr[0] "%s запись"
+msgstr[1] "%s записи"
+msgstr[2] "%s записей"
+
+msgctxt "Uploader: Drop files here - or - Select Files"
+msgid "or"
+msgstr "или"
+
+msgid "Test succeeded."
+msgstr "Проверка прошла."
+
+msgid "Test failed, "
+msgstr "Проверка не прошла: "
+
+msgid "Choose a settings file and import it by clicking Import button."
+msgstr "Выберите файл настроек и нажмите «Импорт»."
+
+msgid "The plugin settings were imported successfully."
+msgstr "Настройки плагина загружены."
+
+msgid "Error: "
+msgstr "Ошибка: "
+
+msgid "The backup already exists in target folder."
+msgstr "Такая копия уже есть в папке."
+
+msgid "Upload "
+msgstr "Загрузка "
+
+msgid "Overwrite existing "
+msgstr "Заменить существующие: "
+
+msgid "Only a number from 1-30 is allowed."
+msgstr "Укажите число от 1 до 30."
+
+msgid "Creating the snapshot..."
+msgstr "Создаём снимок…"
+
+msgid "Table Prefix is required."
+msgstr "Укажите префикс таблиц."
+
+msgid "Database Name is required."
+msgstr "Укажите имя базы данных."
+
+msgid "Database User is required."
+msgstr "Укажите пользователя базы данных."
+
+msgid "Database Host is required."
+msgstr "Укажите сервер базы данных."
+
+msgid "Database Password is required."
+msgstr "Укажите пароль базы данных."
+
+msgid "A site name is required."
+msgstr "Укажите имя сайта."
+
+msgid "Creating a fresh WordPress install completed successfully."
+msgstr "Чистая установка WordPress создана."
+
+msgid "Connection success."
+msgstr "Подключение установлено."
+
+msgid "Connection Failed. Please check the credentials you entered and try again."
+msgstr "Подключиться не удалось. Проверьте введённые данные и повторите."
+
+msgid "Please select at least one item under the additional files/folder option, or deselect the option."
+msgstr "Выберите хотя бы один дополнительный файл или папку или снимите отметку с этого пункта."
+
+msgid "Please select at least one table to back up. Or, deselect the option 'Tables In The Wordpress Database' under the option 'Databases Will Be Backed up'."
+msgstr "Выберите хотя бы одну таблицу или снимите отметку «Таблицы базы данных WordPress»."
+
+msgid "Please select at least one option from 'Tables In The Wordpress Database' and 'Additional Databases' under the option 'Databases Will Be Backed up'. Or, deselect the option 'Databases Will Be Backed up'."
+msgstr "Выберите таблицы WordPress или дополнительные базы либо снимите отметку с базы данных."
+
+msgid "Please select at least one additional file or folder under the option 'Files/Folders Will Be Backed up', Or, deselect the option 'Additional Files/Folders'."
+msgstr "Выберите хотя бы один дополнительный файл или папку или снимите отметку «Дополнительные файлы и папки»."
+
+msgid "Please select at least one option under the option 'Files/Folders Will Be Backed up'. Or, deselect the option 'Files/Folders Will Be Backed up'."
+msgstr "Выберите, какие файлы и папки копировать, или снимите отметку с файлов."
+
+msgid "Please select at least one option from 'Databases Will Be Backed up' and 'Files/Folders Will Be Backed up'."
+msgstr "Выберите базу данных или файлы."
+
+msgid "Please select at least one table type under the Database option, or deselect the option."
+msgstr "Выберите хотя бы один вид таблиц или снимите отметку с базы данных."
+
+msgid "Please select at least one item under Custom Backup option."
+msgstr "Выберите хотя бы один пункт для копии."
+
+msgid "No items found."
+msgstr "Ничего не найдено."
+
+msgid "Deleting images..."
+msgstr "Удаляем картинки…"
+
+msgid "Not supported"
+msgstr "Не поддерживается"
+
+msgid "Localhost"
+msgstr "На сервере сайта"
+
+msgid "Or you can use ftp to upload the export to the directory %s. Then click the button below to scan the file to import."
+msgstr "Можно загрузить файл экспорта по FTP в папку %s и нажать кнопку ниже, чтобы найти его."
+
+msgid "Exclude file types, separate by comma - for example: gif, jpg, webp, pdf"
+msgstr "Не копировать файлы этих видов, через запятую: gif, jpg, webp, pdf"
+
+msgid "Once deleted, images will be lost permanently. The action cannot be undone, unless you have %1$sa backup%2$s in place."
+msgstr "Удалённые картинки нельзя вернуть, если нет %1$sрезервной копии%2$s."
+
+msgid "Send an email for testing mail function"
+msgstr "Отправить письмо, чтобы проверить почту"
+
+msgid "Failed to create the staging task."
+msgstr "Не удалось начать создание тестовой копии."
+
+msgid "The site did not answer the request. Wait a minute and try again."
+msgstr "Сайт не ответил на запрос. Подождите минуту и попробуйте ещё раз."
+
+msgid "The site returned an unexpected answer. Refresh the page and try again."
+msgstr "Сайт прислал непонятный ответ. Обновите страницу и попробуйте ещё раз."
+
+msgid "The site is not answering at the moment. Checking the progress again…"
+msgstr "Сайт сейчас не отвечает. Проверяем ход работы ещё раз…"

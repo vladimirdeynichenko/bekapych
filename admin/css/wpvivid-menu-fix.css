@@ -1,0 +1,84 @@
+/* Main page navigation. Load after wpvivid-redesign.css. */
+.wpvivid-redesign-layout .wpvivid-custom-table-manager {
+    flex: 0 0 260px;
+    padding-bottom: 16px !important;
+}
+
+.wpvivid-redesign-layout .wpvivid-redesign-brand {
+    min-height: 88px;
+    padding: 20px 22px;
+    border-bottom: 1px solid #dedee2;
+    font-size: 21px;
+}
+
+.wpvivid-redesign-layout .wpvivid-menu-logo {
+    display: flex;
+    flex: 0 0 36px;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: var(--wpvivid-accent);
+}
+
+.wpvivid-redesign-layout .wpvivid-menu-logo .dashicons {
+    width: 24px;
+    height: 24px;
+    color: #fff;
+    font-size: 24px;
+}
+
+.wpvivid-redesign-layout .wpvivid-custom-table-manager > .nav-tab {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    padding: 15px 50px 15px 18px;
+    border-bottom: 1px solid #e3e3e6;
+    line-height: 1.35;
+    text-align: left;
+}
+
+.wpvivid-redesign-layout .wpvivid-custom-table-manager > .nav-tab::after {
+    position: absolute;
+    top: 50%;
+    right: 18px;
+    width: 20px;
+    transform: translateY(-50%);
+    text-align: center;
+}
+
+.wpvivid-redesign-layout .wpvivid-custom-table-manager > #wpvivid_tab_migrate::after { content: "\f231"; }
+.wpvivid-redesign-layout .wpvivid-custom-table-manager > #wpvivid_tab_key::after { content: "\f112"; }
+.wpvivid-redesign-layout .wpvivid-custom-table-manager > #wpvivid_tab_mainwp::after { content: "\f319"; }
+.wpvivid-redesign-layout .wpvivid-custom-table-manager > #wpvivid_tab_premium::after { content: "\f155"; }
+
+.wpvivid-redesign-layout .wpvivid-custom-table-manager > .nav-tab.nav-tab-active {
+    border-left-color: var(--wpvivid-accent);
+    background: #fff;
+}
+
+.wpvivid-redesign-layout .wpvivid-custom-table-manager > .nav-tab.delete {
+    padding-right: 74px;
+}
+
+.wpvivid-redesign-layout .wpvivid-custom-table-manager > .nav-tab.delete::after {
+    right: 46px;
+}
+
+.wpvivid-redesign-layout .wpvivid-custom-table-manager .nav-tab-delete-img {
+    right: 18px;
+}
+
+@media screen and (max-width: 782px) {
+    .wpvivid-redesign-layout .wpvivid-custom-table-manager {
+        width: 100%;
+        padding-bottom: 8px !important;
+    }
+
+    .wpvivid-redesign-layout .wpvivid-redesign-brand {
+        min-height: 0;
+        padding: 14px 18px;
+    }
+}

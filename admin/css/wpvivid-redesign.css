@@ -1,0 +1,229 @@
+.wpvivid-redesign-layout {
+    --wpvivid-accent: #0f7fe0;
+    --wpvivid-accent-hover: #0f65b1;
+    display: flex;
+    align-items: stretch;
+    max-width: 1720px;
+    margin: 20px 20px 20px 0;
+    background: #fff;
+    border: 1px solid #e1e1e5;
+    box-sizing: border-box;
+}
+.wpvivid-redesign-layout *,
+.wpvivid-redesign-layout *::before,
+.wpvivid-redesign-layout *::after {
+    box-sizing: border-box;
+}
+.wpvivid-custom-table-manager {
+    flex: 0 0 260px;
+    min-width: 0;
+    margin: 0;
+    padding: 0 0 30px !important;
+    border: 0;
+    background: #f0f0f2;
+}
+.wpvivid-redesign-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 100px;
+    padding: 22px 25px;
+    color: #25232b;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+.wpvivid-redesign-brand .dashicons {
+    width: 36px;
+    height: 36px;
+    color: var(--wpvivid-accent);
+    font-size: 36px;
+}
+.wpvivid-redesign-brand small {
+    color: #77747c;
+    font-size: 12px;
+    font-weight: 400;
+}
+.wpvivid-custom-table-manager > .nav-tab {
+    display: flex;
+    float: none;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 52px;
+    margin: 0;
+    padding: 12px 22px;
+    border: 0;
+    border-left: 4px solid transparent;
+    background: transparent;
+    color: #55535b;
+    font-size: 14px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.wpvivid-custom-table-manager > .nav-tab::after {
+    flex: 0 0 20px;
+    margin-left: auto;
+    color: #a6a4ab;
+    font: 20px/1 dashicons;
+    content: "\f111";
+}
+.wpvivid-custom-table-manager > #wpvivid_tab_general::after { content: "\f463"; }
+.wpvivid-custom-table-manager > #wpvivid_tab_schedule::after { content: "\f145"; }
+.wpvivid-custom-table-manager > #wpvivid_tab_remote_storage::after { content: "\f176"; }
+.wpvivid-custom-table-manager > #wpvivid_tab_setting::after { content: "\f108"; }
+.wpvivid-custom-table-manager > #wpvivid_tab_debug::after { content: "\f348"; }
+.wpvivid-custom-table-manager > #wpvivid_tab_log_ex::after,
+.wpvivid-custom-table-manager > #wpvivid_tab_read_log::after { content: "\f123"; }
+.wpvivid-custom-table-manager > .nav-tab:hover,
+.wpvivid-custom-table-manager > .nav-tab:focus {
+    color: var(--wpvivid-accent-hover);
+    background: #f9f9fa;
+}
+.wpvivid-custom-table-manager > .nav-tab.nav-tab-active {
+    border-left-color: var(--wpvivid-accent);
+    background: #fff;
+    color: var(--wpvivid-accent-hover);
+}
+.wpvivid-custom-table-manager > .nav-tab.nav-tab-active::after { color: var(--wpvivid-accent); }
+.wpvivid-custom-table-manager > .nav-tab.delete { padding-right: 35px; }
+.wpvivid-custom-table-manager .nav-tab-delete-img { top: 50%; transform: translateY(-50%); }
+.wpvivid-redesign-content.wrap {
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0;
+    padding: 28px 32px;
+}
+.wpvivid-redesign-title {
+    margin: 0 0 24px;
+    padding: 0 0 20px;
+    border-bottom: 1px solid #e8e8eb;
+    color: #25232b;
+    font-size: 24px;
+    line-height: 1.3;
+}
+/* WordPress задаёт этим блокам 763px, и на узком окне страница уходила за край. */
+/* Скрытый индикатор скачивания держал 200px и растягивал таблицу копий. */
+.wpvivid-redesign-content .wpvivid-backuplist .spinner { padding: 10px 10px 10px 0 !important; }
+.wpvivid-redesign-content #poststuff { min-width: 0; }
+.wpvivid-redesign-content .wpvivid-websiteinfo-list td { overflow-wrap: anywhere; }
+.wpvivid-redesign-content #poststuff #post-body.columns-2 { margin-right: 0; }
+.wpvivid-redesign-content #post-body-content,
+#wpbody-content .wpvivid-redesign-content #post-body.columns-2 #postbox-container-1 {
+    float: none;
+    width: 100%;
+    margin-right: 0;
+}
+.wpvivid-redesign-content .wpvivid-backup-components:not([hidden]) {
+    margin: 14px 0 16px 24px;
+}
+.wpvivid-redesign-content .wpvivid-backup-components legend {
+    margin-bottom: 10px;
+    padding: 0;
+    font-weight: 600;
+}
+.wpvivid-redesign-content .wpvivid-backup-components label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+.wpvivid-redesign-content .wpvivid-backup-components label input {
+    margin: 0;
+}
+.wpvivid-redesign-content .postbox {
+    border: 1px solid #e8e8eb;
+    border-radius: 0;
+    box-shadow: none;
+}
+.wpvivid-redesign-content .button-primary {
+    border-color: var(--wpvivid-accent);
+    background: var(--wpvivid-accent);
+    color: #fff;
+}
+.wpvivid-redesign-content .button-primary:hover,
+.wpvivid-redesign-content .button-primary:focus {
+    border-color: var(--wpvivid-accent-hover);
+    background: var(--wpvivid-accent-hover);
+    color: #fff;
+}
+.wpvivid-redesign-content .action-progress-bar-percent,
+.wpvivid-redesign-content .storage-providers-active { background-color: var(--wpvivid-accent) !important; }
+.wpvivid-redesign-content .storage-providers:hover {
+    background-color: var(--wpvivid-accent-hover) !important;
+    color: #fff !important;
+}
+.wpvivid-redesign-content .quickbackup-btn,
+.wpvivid-redesign-content .quicktransfer-btn {
+    width: auto;
+    max-width: 100%;
+    height: auto !important;
+    min-height: 50px;
+    padding: 8px 16px;
+    line-height: 1.4 !important;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.wpvivid-redesign-content input:not([type="checkbox"]):not([type="radio"]),
+.wpvivid-redesign-content select,
+.wpvivid-redesign-content textarea { max-width: 100%; }
+.wpvivid-redesign-content input[type="checkbox"],
+.wpvivid-redesign-content input[type="radio"],
+.wpvivid-redesign-content select {
+    border-color: #757575;
+    accent-color: var(--wpvivid-accent);
+}
+.wpvivid-redesign-content input[type="checkbox"]:checked {
+    background: var(--wpvivid-accent);
+    border-color: var(--wpvivid-accent);
+}
+.wpvivid-redesign-content input[type="checkbox"]:checked::before {
+    content: "";
+    display: block;
+    width: 4px;
+    height: 8px;
+    margin: 1px 0 0 4px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+.wpvivid-redesign-content input[type="radio"]:checked::before {
+    background-color: var(--wpvivid-accent);
+}
+.wpvivid-redesign-content input[type="checkbox"]:focus,
+.wpvivid-redesign-content input[type="radio"]:focus,
+.wpvivid-redesign-content select:focus {
+    border-color: var(--wpvivid-accent-hover);
+    box-shadow: inset 0 0 0 2px var(--wpvivid-accent-hover);
+}
+.wpvivid-redesign-content input[type="checkbox"]:disabled,
+.wpvivid-redesign-content input[type="radio"]:disabled,
+.wpvivid-redesign-content select:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+.wpvivid-redesign-layout :focus {
+    outline: none;
+    box-shadow: inset 0 0 0 2px var(--wpvivid-accent-hover);
+}
+@media (forced-colors: active) {
+    .wpvivid-redesign-layout :focus {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+    }
+}
+@media screen and (max-width: 1100px) {
+    .wpvivid-redesign-content .quickstart-archive-block,
+    .wpvivid-redesign-content .quickstart-storage-block,
+    .wpvivid-redesign-content .quickstart-btn { float: none; width: 100%; }
+    .wpvivid-redesign-content .quickbackup,
+    .wpvivid-redesign-content .qucikbackup-schedule { float: none; width: 100%; min-width: 0; }
+}
+@media screen and (max-width: 782px) {
+    .wpvivid-redesign-layout { display: block; margin-right: 10px; }
+    .wpvivid-custom-table-manager { padding-bottom: 12px !important; }
+    .wpvivid-redesign-brand { min-height: 0; padding: 18px 22px; }
+    .wpvivid-custom-table-manager > .nav-tab { min-height: 44px; }
+    .wpvivid-redesign-content.wrap { padding: 22px 18px; }
+    .wpvivid-redesign-content .widefat { display: block; max-width: 100%; overflow-x: auto; }
+}
