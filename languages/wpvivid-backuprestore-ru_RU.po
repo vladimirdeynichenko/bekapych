@@ -3350,3 +3350,75 @@ msgstr "Это копия обычного сайта, а здесь работ�
 
 msgid "This is a backup of a WordPress network, and this is a single site. Turn on the network here first, then restore the backup."
 msgstr "Это копия сети сайтов, а здесь обычный сайт. Сначала включите здесь сеть сайтов WordPress, затем восстановите копию."
+
+msgid "The backup folder is closed: files can no longer be downloaded by a link."
+msgstr "Папка с копиями закрыта: скачать файлы по ссылке больше нельзя."
+
+msgid "Could not check the backup folder: the site did not answer its own request. Try again later."
+msgstr "Не удалось проверить папку с копиями: сайт не ответил на собственный запрос. Попробуйте позже."
+
+msgid "Check again"
+msgstr "Проверить ещё раз"
+
+msgid "Open the nginx configuration file of the site, usually it is in /etc/nginx/sites-available/ or /etc/nginx/conf.d/."
+msgstr "Откройте файл настроек nginx для сайта. Обычно он лежит в /etc/nginx/sites-available/ или /etc/nginx/conf.d/."
+
+msgid "Put the rule inside each \"server { … }\" block of this site: for http (port 80) and for https (port 443)."
+msgstr "Вставьте правило внутрь каждого блока «server { … }» этого сайта: для http (порт 80) и для https (порт 443)."
+
+msgid "Check the configuration and apply it as root:"
+msgstr "Проверьте настройки и примените их под пользователем root:"
+
+msgid "Send this message to the hosting support:"
+msgstr "Отправьте в поддержку хостинга это сообщение:"
+
+msgid "Hello! Please deny access by links to the folder %2$s on the site %1$s. The .htaccess file does not work there because nginx serves the files. The rule for nginx: %3$s"
+msgstr "Здравствуйте! Закройте, пожалуйста, на сайте %1$s доступ по ссылкам к папке %2$s. Файл .htaccess там не действует, потому что файлы отдаёт nginx. Правило для nginx: %3$s"
+
+msgid "Hestia or Vesta panel"
+msgstr "Панель Hestia или Vesta"
+
+msgid "Connect to the server over SSH as root."
+msgstr "Подключитесь к серверу по SSH под пользователем root."
+
+msgid "For Hestia run this command:"
+msgstr "Для Hestia выполните команду:"
+
+msgid "If the server answers \"No such file or directory\", this is Vesta, then run this one:"
+msgstr "Если сервер ответил «No such file or directory», значит, это Vesta. Тогда выполните эту:"
+
+msgid "ISPmanager panel"
+msgstr "Панель ISPmanager"
+
+msgid "Sign in to the panel as an administrator: a regular user does not see this button."
+msgstr "Войдите в панель администратором: обычному пользователю нужная кнопка недоступна."
+
+msgid "Open \"Sites\", select the site and click \"Configuration files\"."
+msgstr "Откройте «Сайты», выберите сайт и нажмите «Файлы конфигурации»."
+
+msgid "In the nginx file put the rule inside each \"server { … }\" block and save."
+msgstr "В файле nginx вставьте правило внутрь каждого блока «server { … }» и сохраните."
+
+msgid "FASTPANEL"
+msgstr "Панель FASTPANEL"
+
+msgid "Open \"Sites\", then the site settings, \"Manual settings\", the \"Frontend\" tab."
+msgstr "Откройте «Сайты», настройки сайта, «Ручная настройка», вкладку «Frontend»."
+
+msgid "Put the rule inside each \"server { … }\" block and save."
+msgstr "Вставьте правило внутрь каждого блока «server { … }» и сохраните."
+
+msgid "Shared hosting, no access to the server settings"
+msgstr "Обычный хостинг без доступа к настройкам сервера"
+
+msgid "Your own server without a panel, or another panel"
+msgstr "Свой сервер без панели или другая панель"
+
+msgid "How to fix it, step by step"
+msgstr "Как исправить: пошаговая инструкция"
+
+msgid "Then click \"Check again\". Creating and restoring backups will keep working: the rule only blocks downloading files by a direct link."
+msgstr "Затем нажмите «Проверить ещё раз». Создание и восстановление копий продолжат работать: правило запрещает только скачивание файлов по прямой ссылке."
+
+msgid "If nginx reports an error after your change, remove the rule and contact the hosting support."
+msgstr "Если после правки nginx сообщает об ошибке, уберите правило и обратитесь в поддержку хостинга."

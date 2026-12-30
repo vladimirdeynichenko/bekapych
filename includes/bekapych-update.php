@@ -32,6 +32,30 @@ function bekapych_update_remote()
     return $found['version'] === '' ? array() : $found;
 }
 
+/** Список изменений из репозитория: «## версия – дата» и строки «- что изменилось». */
+function bekapych_update_changelog($repo)
+{
+    $answer = wp_safe_remote_get('https://raw.githubusercontent.com/' . $repo . '/main/CHANGELOG.md', array('timeout' => 8, 'limit_response_size' => 65536));
+    if (is_wp_error($answer) || wp_remote_retrieve_response_code($answer) !== 200) {
+        return '';
+    }
+    $html = '';
+    $list = false;
+    foreach (preg_split('/\r?\n/', wp_remote_retrieve_body($answer)) as $line) {
+        $item = strpos($line, '- ') === 0;
+        if ($item !== $list && ($item || trim($line) !== '')) {
+            $html .= $item ? '<ul>' : '</ul>';
+            $list = $item;
+        }
+        if ($item) {
+            $html .= '<li>' . esc_html(substr($line, 2)) . '</li>';
+        } elseif (strpos($line, '## ') === 0) {
+            $html .= '<h4>' . esc_html(substr($line, 3)) . '</h4>';
+        }
+    }
+    return $html . ($list ? '</ul>' : '');
+}
+
 add_filter('update_plugins_github.com', function ($update, $data, $file) {
     if ($file !== WPVIVID_PLUGIN_NAME) {
         return $update;
@@ -69,7 +93,7 @@ add_filter('plugins_api', function ($result, $action, $args) {
         'requires_php' => $remote['php'],
         'homepage' => 'https://github.com/' . $repo,
         'download_link' => 'https://github.com/' . $repo . '/archive/refs/heads/main.zip',
-        'sections' => array('description' => '<p>Резервное копирование, восстановление и перенос сайтов WordPress. Список изменений: <a href="' . esc_url('https://github.com/' . $repo . '/commits/main') . '" target="_blank" rel="noopener">на GitHub</a>.</p>'),
+        'sections' => array('description' => '<p>Резервное копирование, восстановление и перенос сайтов WordPress. Все версии: <a href="' . esc_url('https://github.com/' . $repo . '/releases') . '" target="_blank" rel="noopener">на GitHub</a>.</p>') + array_filter(array('changelog' => bekapych_update_changelog($repo))),
     );
 }, 10, 3);
 

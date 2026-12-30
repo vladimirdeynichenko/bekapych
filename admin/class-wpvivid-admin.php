@@ -1131,28 +1131,113 @@ class WPvivid_Admin
 
         $url = content_url($dir);
         $state = get_transient('wpvivid_backup_dir_state');
-        if(!is_array($state) || $state['url']!==$url)
+        $again = isset($_GET['bekapych_check_folder']) && is_string($_GET['bekapych_check_folder']) && wp_verify_nonce($_GET['bekapych_check_folder'], 'bekapych_check_folder');
+        if($again || !is_array($state) || $state['url']!==$url)
         {
             $name = 'check-'.bin2hex(random_bytes(8)).'.zip'; // Именно архив: nginx часто сам отдаёт файлы по расширению.
             $text = bin2hex(random_bytes(16));
-            $public = false;
+            $public = null; // Проверить не удалось.
             if(@file_put_contents($path.DIRECTORY_SEPARATOR.$name, $text)!==false)
             {
                 $response = wp_remote_get($url.'/'.$name, array('timeout'=>5, 'sslverify'=>false));
-                $public = !is_wp_error($response) && trim(wp_remote_retrieve_body($response))===$text;
+                if(!is_wp_error($response))
+                {
+                    $public = trim(wp_remote_retrieve_body($response))===$text;
+                }
                 wp_delete_file($path.DIRECTORY_SEPARATOR.$name);
             }
             $state = array('url'=>$url, 'public'=>$public);
-            set_transient('wpvivid_backup_dir_state', $state, $public ? 5*MINUTE_IN_SECONDS : DAY_IN_SECONDS);
+            set_transient('wpvivid_backup_dir_state', $state, $public===false ? DAY_IN_SECONDS : 5*MINUTE_IN_SECONDS);
         }
         if(!$state['public'])
         {
+            if($again)
+            {
+                $closed = $state['public']===false;
+                echo '<div class="notice notice-'.($closed ? 'success' : 'warning').'"><p>';
+                echo $closed ? esc_html__('The backup folder is closed: files can no longer be downloaded by a link.', 'wpvivid-backuprestore') : esc_html__('Could not check the backup folder: the site did not answer its own request. Try again later.', 'wpvivid-backuprestore');
+                echo '</p></div>';
+            }
             return;
         }
 
+        $rule = 'location ^~ '.trailingslashit((string)wp_parse_url($url, PHP_URL_PATH)).' { deny all; }';
         echo '<div class="notice notice-error"><p><strong>'.esc_html__('The backup folder is open: anyone who learns a file name can download a copy of the site.', 'wpvivid-backuprestore').'</strong></p><p>';
         esc_html_e('The server ignores the .htaccess file. Add this rule to the nginx configuration of the site or ask your hosting provider to do it:', 'wpvivid-backuprestore');
-        echo '</p><p><code>location ^~ '.esc_html(trailingslashit((string)wp_parse_url($url, PHP_URL_PATH))).' { deny all; }</code></p></div>';
+        echo '</p><p><code>'.esc_html($rule).'</code></p>';
+        $this->show_folder_help($rule, $url);
+        echo '<p><a class="button" href="'.esc_url(add_query_arg('bekapych_check_folder', wp_create_nonce('bekapych_check_folder'))).'">'.esc_html__('Check again', 'wpvivid-backuprestore').'</a></p></div>';
+    }
+
+    /**
+     * Раскрывающаяся инструкция: как закрыть папку копий в разных панелях. Подходящая серверу панель идёт первой.
+     */
+    private function show_folder_help($rule, $url)
+    {
+        $root = wp_normalize_path(ABSPATH);
+        $own = array(
+            __('Open the nginx configuration file of the site, usually it is in /etc/nginx/sites-available/ or /etc/nginx/conf.d/.', 'wpvivid-backuprestore'),
+            __('Put the rule inside each "server { … }" block of this site: for http (port 80) and for https (port 443).', 'wpvivid-backuprestore'),
+            __('Check the configuration and apply it as root:', 'wpvivid-backuprestore'),
+            array('nginx -t && systemctl reload nginx'),
+        );
+        $support = array(
+            __('Send this message to the hosting support:', 'wpvivid-backuprestore'),
+            /* translators: 1: site domain, 2: folder path, 3: nginx rule */
+            array(sprintf(__('Hello! Please deny access by links to the folder %2$s on the site %1$s. The .htaccess file does not work there because nginx serves the files. The rule for nginx: %3$s', 'wpvivid-backuprestore'), (string)wp_parse_url($url, PHP_URL_HOST), trailingslashit((string)wp_parse_url($url, PHP_URL_PATH)), $rule)),
+        );
+
+        $ways = array();
+        if(preg_match('~^/home/([\w.-]+)/web/([\w.-]+)/public_html/~', $root, $m) && strpos($rule, "'")===false)
+        {
+            $conf = '/home/'.$m[1].'/conf/web/';
+            $end = ' && nginx -t && systemctl reload nginx';
+            $ways[__('Hestia or Vesta panel', 'wpvivid-backuprestore')] = array(
+                __('Connect to the server over SSH as root.', 'wpvivid-backuprestore'),
+                __('For Hestia run this command:', 'wpvivid-backuprestore'),
+                array("echo '".$rule."' | tee ".$conf.$m[2].'/nginx.conf_bekapych '.$conf.$m[2].'/nginx.ssl.conf_bekapych'.$end),
+                __('If the server answers "No such file or directory", this is Vesta, then run this one:', 'wpvivid-backuprestore'),
+                array("echo '".$rule."' | tee ".$conf.'nginx.'.$m[2].'.conf_bekapych '.$conf.'snginx.'.$m[2].'.conf_bekapych'.$end),
+            );
+        }
+        else if(preg_match('~^/var/www/[^/]+/data/www/~', $root))
+        {
+            // Пути у этих двух панелей одинаковые, различить их из PHP нельзя.
+            $ways[__('ISPmanager panel', 'wpvivid-backuprestore')] = array(
+                __('Sign in to the panel as an administrator: a regular user does not see this button.', 'wpvivid-backuprestore'),
+                __('Open "Sites", select the site and click "Configuration files".', 'wpvivid-backuprestore'),
+                __('In the nginx file put the rule inside each "server { … }" block and save.', 'wpvivid-backuprestore'),
+            );
+            $ways[__('FASTPANEL', 'wpvivid-backuprestore')] = array(
+                __('Open "Sites", then the site settings, "Manual settings", the "Frontend" tab.', 'wpvivid-backuprestore'),
+                __('Put the rule inside each "server { … }" block and save.', 'wpvivid-backuprestore'),
+            );
+        }
+        $ways[__('Shared hosting, no access to the server settings', 'wpvivid-backuprestore')] = $support;
+        $ways[__('Your own server without a panel, or another panel', 'wpvivid-backuprestore')] = $own;
+
+        echo '<details style="margin:12px 0;max-width:900px"><summary style="cursor:pointer;font-weight:600;color:#2271b1">'.esc_html__('How to fix it, step by step', 'wpvivid-backuprestore').'</summary>';
+        foreach($ways as $title=>$steps)
+        {
+            echo '<p style="margin-bottom:4px"><strong>'.esc_html($title).'</strong></p><ol style="margin-top:0">';
+            foreach($steps as $i=>$step)
+            {
+                // Строка массивом – то, что копируют целиком; она относится к шагу перед ней.
+                if(is_array($step))
+                {
+                    continue;
+                }
+                echo '<li>'.esc_html($step);
+                if(isset($steps[$i+1]) && is_array($steps[$i+1]))
+                {
+                    echo '<br><code style="display:inline-block;margin:4px 0;padding:6px 8px;overflow-wrap:anywhere;user-select:all">'.esc_html($steps[$i+1][0]).'</code>';
+                }
+                echo '</li>';
+            }
+            echo '</ol>';
+        }
+        echo '<p>'.esc_html__('Then click "Check again". Creating and restoring backups will keep working: the rule only blocks downloading files by a direct link.', 'wpvivid-backuprestore').'</p>';
+        echo '<p>'.esc_html__('If nginx reports an error after your change, remove the rule and contact the hosting support.', 'wpvivid-backuprestore').'</p></details>';
     }
 
     public function hide_notices()

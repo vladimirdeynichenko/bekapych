@@ -7,7 +7,7 @@
  * @wordpress-plugin
  * Plugin Name:       Бэкапыч
  * Description:       Резервное копирование, восстановление и перенос сайтов WordPress, расписание копий и отправка в удалённые хранилища.
- * Version:           1.1.5
+ * Version:           1.1.6
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Network:           true
