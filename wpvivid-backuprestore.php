@@ -7,9 +7,10 @@
  * @wordpress-plugin
  * Plugin Name:       Бэкапыч
  * Description:       Резервное копирование, восстановление и перенос сайтов WordPress, расписание копий и отправка в удалённые хранилища.
- * Version:           1.1.4
+ * Version:           1.1.5
  * Requires at least: 5.8
  * Requires PHP:      7.4
+ * Network:           true
  * Update URI:        https://github.com/vladimirdeynichenko/bekapych
 
  * License:           GPL-3.0+

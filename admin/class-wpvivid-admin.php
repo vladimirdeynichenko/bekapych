@@ -93,6 +93,7 @@ class WPvivid_Admin
         add_filter('wpvivid_add_log_tab_page', array($this, 'add_log_tab_page'), 10);
 
         add_action('admin_notices', array($this, 'check_wpvivid_pro_version'));
+        add_action('network_admin_notices', array($this, 'check_wpvivid_free_htaccess_rule'));
         add_filter('wpvivid_v2_collect_warnings', array($this, 'check_wpvivid_pro_version_ex'));
         add_action('admin_notices', array($this, 'check_wpvivid_free_htaccess_rule'));
 
@@ -587,12 +588,7 @@ class WPvivid_Admin
 
     public function display_plugin_setup_page_mu()
     {
-        ?>
-        <div class="notice notice-warning" style="margin: 10px; padding: 10px;">
-            <p><?php esc_html_e('Multisite support is under development. Network backup and restore have not been verified.', 'wpvivid-backuprestore'); ?></p>
-            <p><?php esc_html_e('Backup files may be accessible directly over the web. Check that the web server blocks public access to backup and log directories; an .htaccess file alone does not guarantee protection.', 'wpvivid-backuprestore'); ?></p>
-        </div>
-        <?php
+        echo '<div class="notice notice-info"><p>'.esc_html__('The backup covers the whole network: all sites, their files, users and settings. Restoring returns the whole network as well.', 'wpvivid-backuprestore').'</p></div>';
         $this->display_plugin_setup_page();
     }
 
@@ -1076,6 +1072,12 @@ class WPvivid_Admin
 
     public function check_wpvivid_free_htaccess_rule()
     {
+        // В сети папка с копиями одна, ею ведает главный сайт
+        if (is_multisite() && !is_main_site())
+        {
+            return;
+        }
+
         $dir = WPvivid_Setting::get_option('wpvivid_local_setting');
         if (!isset($dir['path']))
         {
@@ -1158,13 +1160,16 @@ class WPvivid_Admin
         $this->screen_ids=apply_filters('wpvivid_get_screen_ids',$this->screen_ids);
         if(in_array(get_current_screen()->id,$this->screen_ids))
         {
-            remove_all_actions('admin_notices');
-            add_action('admin_notices', array($this, 'check_wpvivid_pro_version'));
-            add_action('admin_notices', array($this, 'check_wpvivid_free_htaccess_rule'));
-            // Свои сообщения показываются и там, где чужие скрыты.
-            add_action('admin_notices', function () {
-                do_action('wpvivid_own_notices');
-            });
+            // Свои сообщения показываются и там, где чужие скрыты. В админке сети у WordPress отдельное событие.
+            foreach (array('admin_notices', 'network_admin_notices') as $hook)
+            {
+                remove_all_actions($hook);
+                add_action($hook, array($this, 'check_wpvivid_pro_version'));
+                add_action($hook, array($this, 'check_wpvivid_free_htaccess_rule'));
+                add_action($hook, function () {
+                    do_action('wpvivid_own_notices');
+                });
+            }
         }
     }
 

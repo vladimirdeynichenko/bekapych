@@ -62,6 +62,7 @@ class WPvivid_Restore_2
             echo '<div class="notice notice-warning"><p>'.esc_html__('The previous restore was interrupted. The theme and plugins have been switched back on, the database has not been changed. Please check the site and run the restore again.', 'wpvivid-backuprestore').'</p></div>';
         };
         add_action('admin_notices',$notice);
+        add_action('network_admin_notices',$notice);
         add_action('wpvivid_own_notices',$notice);
     }
 
@@ -279,6 +280,13 @@ class WPvivid_Restore_2
 
                 $task['options']=array_merge($task['options'],$task['unzip_file']['files'][0]['options']);
 
+                // Копия сети и копия обычного сайта устроены по-разному: чужая база затёрла бы сайты или пользователей.
+                // Сведений нет только у очень старых копий, их проверит rename_db() перед заменой таблиц.
+                if(!isset($task['options']['site_id'])&&!isset($task['options']['mu_migrate'])&&isset($task['options']['wp_version'])&&is_multisite()!==!empty($task['options']['is_mu']))
+                {
+                    return array('result'=>'failed','error'=>WPvivid_Restore_DB_2::network_mismatch_error());
+                }
+
                 $task['unzip_file']['unzip_finished']=0;
                 $task['unzip_file']['last_action']='waiting...';
                 $task['unzip_file']['last_unzip_file']='';
@@ -426,31 +434,23 @@ class WPvivid_Restore_2
     {
         if(is_multisite())
         {
-            $current =  get_site_option( 'active_sitewide_plugins' );
-            update_option( 'wpvivid_save_active_plugins', $current, 'no');
-
-            $wpvivid_backup=WPVIVID_PLUGIN_NAME;
-
-            if (array_key_exists($wpvivid_backup, $current) !== false)
-            {
-                unset($current[$wpvivid_backup]);
-            }
-            deactivate_plugins($current, true, true);
+            // Плагины всей сети на время замены файлов отключаются, остаётся только этот
+            $network = (array) get_site_option( 'active_sitewide_plugins', array() );
+            update_option( 'wpvivid_save_network_plugins', $network + (array) get_option( 'wpvivid_save_network_plugins', array() ), 'no');
+            update_site_option( 'active_sitewide_plugins', array_intersect_key( $network, array( WPVIVID_PLUGIN_NAME => 1 ) ) );
         }
-        else
+
+        $current = get_option( 'active_plugins', array() );
+        $saved = get_option( 'wpvivid_save_active_plugins', array() );
+        update_option( 'wpvivid_save_active_plugins', is_array($saved)?array_values(array_unique(array_merge($current,$saved))):$current, 'no');
+
+        $wpvivid_backup=WPVIVID_PLUGIN_NAME;
+
+        if (($key = array_search($wpvivid_backup, $current)) !== false)
         {
-            $current = get_option( 'active_plugins', array() );
-            $saved = get_option( 'wpvivid_save_active_plugins', array() );
-            update_option( 'wpvivid_save_active_plugins', is_array($saved)?array_values(array_unique(array_merge($current,$saved))):$current, 'no');
-
-            $wpvivid_backup=WPVIVID_PLUGIN_NAME;
-
-            if (($key = array_search($wpvivid_backup, $current)) !== false)
-            {
-                unset($current[$key]);
-            }
-            deactivate_plugins($current, true, false);
+            unset($current[$key]);
         }
+        deactivate_plugins($current, true, false);
 
     }
 
@@ -1405,23 +1405,13 @@ class WPvivid_Restore_2
 
         if (!is_array($ret) || !isset($ret['result']) || $ret['result'] !== 'success')
         {
-            if (!is_multisite())
-            {
-                $this->return_site_state();
-                delete_option('wpvivid_restore_task');
-                wp_cache_flush();
-                echo 'WPVIVID_MULTISITE_FINISH_INCOMPLETE: ';
-                echo esc_html__('The database was not replaced, the site keeps its previous data. Files from the backup have already been restored.', 'wpvivid-backuprestore').' '.esc_html(isset($ret['error'])?$ret['error']:'');
-                $this->end_shutdown_function=true;
-                die();
-            }
-            else
-            {
-                echo 'WPVIVID_MULTISITE_FINISH_INCOMPLETE: ';
-                echo esc_html__('Database restore could not be completed. The network may be partially restored; inspect the restore log and recover from a verified backup.', 'wpvivid-backuprestore');
-                $this->end_shutdown_function=true;
-                die();
-            }
+            $this->return_site_state();
+            delete_option('wpvivid_restore_task');
+            wp_cache_flush();
+            echo 'WPVIVID_MULTISITE_FINISH_INCOMPLETE: ';
+            echo esc_html__('The database was not replaced, the site keeps its previous data. Files from the backup have already been restored.', 'wpvivid-backuprestore').' '.esc_html(isset($ret['error'])?$ret['error']:'');
+            $this->end_shutdown_function=true;
+            die();
         }
         echo '<p style="font-size:1.5em;"><span>'.esc_html__('The restoration has been successfully completed.', 'wpvivid-backuprestore').'</span></p>';
         $this->delete_temp_files();
@@ -1604,10 +1594,7 @@ class WPvivid_Restore_2
                 if($ret['result']!='success')
                 {
                     $this->log->WriteLog('Restore database failed:'.$ret['error'],'notice');
-                    if (!is_multisite())
-                    {
-                        $restore_db->remove_tmp_table($sub_task);
-                    }
+                    $restore_db->remove_tmp_table($sub_task);
                     return $ret;
                 }
                 break;
@@ -1846,6 +1833,17 @@ class WPvivid_Restore_2
         wp_cache_flush();
 
         include_once( ABSPATH . 'wp-admin/includes/plugin.php' );
+
+        if (is_multisite())
+        {
+            // После замены базы список уже взят из копии, а сохранённого нет
+            $saved = get_option( 'wpvivid_save_network_plugins', array() );
+            $network = (array) get_site_option( 'active_sitewide_plugins', array() );
+            update_site_option( 'active_sitewide_plugins', $network + array_filter( (array) $saved, function ($plugin) {
+                return ! is_wp_error( validate_plugin( $plugin ) );
+            }, ARRAY_FILTER_USE_KEY ) + array( WPVIVID_PLUGIN_NAME => time() ) );
+            delete_option( 'wpvivid_save_network_plugins' );
+        }
 
         $current = get_option( 'active_plugins', array() );
         $plugin_list=array();

@@ -43,7 +43,7 @@ class WPvivid_Backup_2
         add_action('wp_ajax_wpvivid_migrate_now_2',array( $this,'migrate_now'));
         //
         add_filter('wpvivid_default_exclude_folders' ,array($this, 'default_exclude_folders'));
-        foreach (array('admin_notices','wpvivid_own_notices') as $hook)
+        foreach (array('admin_notices','network_admin_notices','wpvivid_own_notices') as $hook)
         {
             add_action($hook,array($this,'skipped_files_notice'));
             add_action($hook,array($this,'schedule_failed_notice'));

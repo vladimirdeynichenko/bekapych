@@ -1904,69 +1904,7 @@ class WPvivid_Restore_DB_2
             return $ret;
         }
 
-        if($this->is_mu)
-        {
-            if(substr($table_name, strlen($this->temp_new_prefix))=='blogs')
-            {
-                $this->log->WriteLog('Update mu blogs table', 'notice');
-
-                if((preg_match('#^https?://([^/]+)#i', $this->new_home_url, $matches) || preg_match('#^https?://([^/]+)#i', $this->new_site_url, $matches)) && (preg_match('#^https?://([^/]+)#i', $this->old_home_url, $old_matches) || preg_match('#^https?://([^/]+)#i', $this->old_site_url, $old_matches)))
-                {
-                    $new_string = strtolower($matches[1]);
-                    $old_string = strtolower($old_matches[1]);
-                    $new_path='';
-                    $old_path='';
-
-                    if(defined( 'PATH_CURRENT_SITE' ))
-                    {
-                        $new_path=PATH_CURRENT_SITE;
-                    }
-
-                    $query = 'SELECT * FROM `'.$table_name.'`';
-                    $result=$this->db_method->query($query,ARRAY_A);
-                    if($result && sizeof($result)>0)
-                    {
-                        $rows = $result;
-                        foreach ($rows as $row)
-                        {
-                            $update=array();
-                            $where=array();
-
-                            if($row['blog_id']==1)
-                            {
-                                $old_path=$row['path'];
-                            }
-
-                            $old_domain_data = $row['domain'];
-                            $new_domain_data=str_replace($old_string,$new_string,$old_domain_data);
-
-                            $temp_where='`blog_id` = "' . $row['blog_id'] . '"';
-                            if (is_callable(array($wpdb, 'remove_placeholder_escape')))
-                                $temp_where = $wpdb->remove_placeholder_escape($temp_where);
-                            $where[] = $temp_where;
-                            $update[] = '`domain` = "' . $new_domain_data . '"';
-
-                            if(!empty($old_path)&&!empty($new_path))
-                            {
-                                $old_path_data= $row['path'];
-                                $new_path_data=$this->str_replace_first($old_path,$new_path,$old_path_data);
-                                $update[] = '`path` = "' . $new_path_data . '"';
-                            }
-
-                            if(!empty($update)&&!empty($where))
-                            {
-                                $update_query = 'UPDATE `'.$table_name.'` SET '.implode(', ', $update).' WHERE '.implode(' AND ', array_filter($where)).';';
-                                if($this->execute_sql($update_query,$sub_task)===false)
-                                {
-                                    $this->log->WriteLog($this->db_method->get_last_error(),'notice');
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
+        $this->replace_network_address($table_name,$sub_task);
 
         $skip_table=false;
         if(apply_filters('wpvivid_restore_db_skip_replace_tables',$skip_table,$table_name))
@@ -2345,69 +2283,7 @@ class WPvivid_Restore_DB_2
             return $ret;
         }
 
-        if($this->is_mu)
-        {
-            if(substr($table_name, strlen($this->temp_new_prefix))=='blogs')
-            {
-                $this->log->WriteLog('Update mu blogs table', 'notice');
-
-                if((preg_match('#^https?://([^/]+)#i', $this->new_home_url, $matches) || preg_match('#^https?://([^/]+)#i', $this->new_site_url, $matches)) && (preg_match('#^https?://([^/]+)#i', $this->old_home_url, $old_matches) || preg_match('#^https?://([^/]+)#i', $this->old_site_url, $old_matches)))
-                {
-                    $new_string = strtolower($matches[1]);
-                    $old_string = strtolower($old_matches[1]);
-                    $new_path='';
-                    $old_path='';
-
-                    if(defined( 'PATH_CURRENT_SITE' ))
-                    {
-                        $new_path=PATH_CURRENT_SITE;
-                    }
-
-                    $query = 'SELECT * FROM `'.$table_name.'`';
-                    $result=$this->db_method->query($query,ARRAY_A);
-                    if($result && sizeof($result)>0)
-                    {
-                        $rows = $result;
-                        foreach ($rows as $row)
-                        {
-                            $update=array();
-                            $where=array();
-
-                            if($row['blog_id']==1)
-                            {
-                                $old_path=$row['path'];
-                            }
-
-                            $old_domain_data = $row['domain'];
-                            $new_domain_data=str_replace($old_string,$new_string,$old_domain_data);
-
-                            $temp_where='`blog_id` = "' . $row['blog_id'] . '"';
-                            if (is_callable(array($wpdb, 'remove_placeholder_escape')))
-                                $temp_where = $wpdb->remove_placeholder_escape($temp_where);
-                            $where[] = $temp_where;
-                            $update[] = '`domain` = "' . $new_domain_data . '"';
-
-                            if(!empty($old_path)&&!empty($new_path))
-                            {
-                                $old_path_data= $row['path'];
-                                $new_path_data=$this->str_replace_first($old_path,$new_path,$old_path_data);
-                                $update[] = '`path` = "' . $new_path_data . '"';
-                            }
-
-                            if(!empty($update)&&!empty($where))
-                            {
-                                $update_query = 'UPDATE `'.$table_name.'` SET '.implode(', ', $update).' WHERE '.implode(' AND ', array_filter($where)).';';
-                                if($this->execute_sql($update_query,$sub_task)===false)
-                                {
-                                    $this->log->WriteLog($this->db_method->get_last_error(),'notice');
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
+        $this->replace_network_address($table_name,$sub_task);
 
         $skip_table=false;
         if(apply_filters('wpvivid_restore_db_skip_replace_tables',$skip_table,$table_name))
@@ -2639,11 +2515,36 @@ class WPvivid_Restore_DB_2
         return str_replace('/','\/',$url);
     }
 
+    /**
+     * Сеть на поддоменах: ссылки сайтов два.старый.адрес тоже переходят на новый адрес сети.
+     */
+    private function replace_network_subdomains($text)
+    {
+        $host='#^(https?)://([^/]+)#i';
+        if(!preg_match($host,(string)$this->old_site_url,$old)||!preg_match($host,(string)$this->new_site_url,$new)||stripos($text,'.'.$old[2])===false)
+        {
+            return $text;
+        }
+        $result=preg_replace_callback('~(?:https?(:|%3A))?(//|\\\\/\\\\/|%2F%2F)((?:[a-z0-9-]+\.)+)'.preg_quote($old[2],'~').'(?![a-z0-9.-]*[a-z0-9])~i',function($m) use($new)
+        {
+            return ($m[1]===''?'':strtolower($new[1]).$m[1]).$m[2].$m[3].$new[2];
+        },$text);
+        return is_string($result)?$result:$text;
+    }
+
     public function replace_string_v2($old_string)
     {
         if(!is_string($old_string))
         {
             return $old_string;
+        }
+
+        $table=substr($this->replacing_table, strlen($this->temp_new_prefix));
+        if($this->is_mu)
+        {
+            // У таблиц подсайтов в имени есть номер: 2_posts, 2_options
+            $table=preg_replace('/^\d+_/','',$table);
+            $old_string=$this->replace_network_subdomains($old_string);
         }
 
         $from=array();
@@ -2679,7 +2580,7 @@ class WPvivid_Restore_DB_2
 
         if($this->old_site_url!=$this->new_site_url)
         {
-            if(substr($this->replacing_table, strlen($this->temp_new_prefix))=='posts'||substr($this->replacing_table, strlen($this->temp_new_prefix))=='postmeta'||substr($this->replacing_table, strlen($this->temp_new_prefix))=='options')
+            if($table=='posts'||$table=='postmeta'||$table=='options')
             {
                 $remove_http_link=$this->get_remove_http_link($this->old_site_url);
                 if($remove_http_link!==false)
@@ -2767,7 +2668,7 @@ class WPvivid_Restore_DB_2
 
         if($this->old_home_url!=$this->old_site_url&&$this->old_home_url!=$this->new_home_url)
         {
-            if(substr($this->replacing_table, strlen($this->temp_new_prefix))=='posts'||substr($this->replacing_table, strlen($this->temp_new_prefix))=='postmeta'||substr($this->replacing_table, strlen($this->temp_new_prefix))=='options')
+            if($table=='posts'||$table=='postmeta'||$table=='options')
             {
                 $remove_http_link=$this->get_remove_http_link($this->old_home_url);
                 if($remove_http_link!==false)
@@ -3168,6 +3069,13 @@ class WPvivid_Restore_DB_2
                 }
             }
         }
+        $options=isset($sub_task['options'])?$sub_task['options']:array();
+        $present=array_change_key_case($temporary);
+        if (!isset($options['site_id']) && !isset($options['mu_migrate']) && isset($present[$temp_new_prefix.'options'])
+            && is_multisite() !== (!empty($options['is_mu']) || isset($present[$temp_new_prefix.'blogs'])))
+        {
+            return $this->rename_failed(self::network_mismatch_error());
+        }
         $error=$this->check_restored_options($temporary,$temp_new_prefix);
         if ($error !== '')
         {
@@ -3235,10 +3143,101 @@ class WPvivid_Restore_DB_2
         wp_cache_flush();
         update_option('wpvivid_restore_task',$restore_task,'no');
 
+        if (is_multisite())
+        {
+            $this->skip_used_site_numbers(array_map(function($table){return $table->Name;},$existing));
+        }
         $this->log->WriteLog('Replacing table prefix succeeded.','notice');
 
         $ret['result']='success';
         return $ret;
+    }
+
+    public static function network_mismatch_error()
+    {
+        return is_multisite()
+            ? __('This is a backup of a single site, and this WordPress is a network. The restore would erase the network sites and users, so it was not started.', 'wpvivid-backuprestore')
+            : __('This is a backup of a WordPress network, and this is a single site. Turn on the network here first, then restore the backup.', 'wpvivid-backuprestore');
+    }
+
+    /**
+     * Адреса в таблицах сети хранятся без https://, обычная замена ссылок их не находит.
+     */
+    private function replace_network_address($table_name,$sub_task)
+    {
+        $name=substr($table_name, strlen($this->temp_new_prefix));
+        if(!$this->is_mu||!in_array($name,array('blogs','site','usermeta'),true))
+        {
+            return;
+        }
+        $host='#^https?://([^/]+)#i';
+        if(!(preg_match($host, $this->new_home_url, $new) || preg_match($host, $this->new_site_url, $new)) || !(preg_match($host, $this->old_home_url, $old) || preg_match($host, $this->old_site_url, $old)))
+        {
+            return;
+        }
+        $new=strtolower($new[1]);
+        $old=strtolower($old[1]);
+        $queries=array();
+
+        if($name=='usermeta')
+        {
+            $queries[]='UPDATE `'.$table_name.'` SET `meta_value`="'.esc_sql($new).'" WHERE `meta_key`="source_domain" AND `meta_value`="'.esc_sql($old).'"';
+        }
+        else
+        {
+            $this->log->WriteLog('Update network table '.$name, 'notice');
+            $key=$name=='blogs'?'blog_id':'id';
+            $rows=$this->db_method->query('SELECT * FROM `'.$table_name.'` ORDER BY `'.$key.'`',ARRAY_A);
+            $old_path='';
+            foreach (is_array($rows)?$rows:array() as $row)
+            {
+                if($old_path===''&&$row[$key]==1)
+                {
+                    $old_path=$row['path'];
+                }
+                // Только сам адрес сети и его поддомены: у сайта сети может быть свой домен
+                $domain=preg_replace_callback('/(^|\.)'.preg_quote($old,'/').'$/iD',function($m) use($new){return $m[1].$new;},$row['domain']);
+                $path=$row['path'];
+                if($old_path!==''&&defined('PATH_CURRENT_SITE')&&PATH_CURRENT_SITE!==''&&strpos($path,$old_path)===0)
+                {
+                    $path=PATH_CURRENT_SITE.substr($path,strlen($old_path));
+                }
+                if($domain!==$row['domain']||$path!==$row['path'])
+                {
+                    $queries[]='UPDATE `'.$table_name.'` SET `domain`="'.esc_sql($domain).'", `path`="'.esc_sql($path).'" WHERE `'.$key.'`='.(int)$row[$key];
+                }
+            }
+        }
+
+        foreach ($queries as $query)
+        {
+            if($this->execute_sql($query.';',$sub_task)===false)
+            {
+                $this->log->WriteLog($this->db_method->get_last_error(),'notice');
+            }
+        }
+    }
+
+    /**
+     * Таблицы сайтов, созданных после копии, остаются. Новый сайт не должен получить их номер.
+     */
+    private function skip_used_site_numbers($tables)
+    {
+        global $wpdb;
+        $max=(int)$wpdb->get_var("SELECT MAX(blog_id) FROM {$wpdb->blogs}");
+        $last=$max;
+        foreach ($tables as $table)
+        {
+            if(preg_match('/^'.preg_quote($wpdb->base_prefix,'/').'(\d+)_options$/iD',$table,$match))
+            {
+                $last=max($last,(int)$match[1]);
+            }
+        }
+        if($last>$max)
+        {
+            $wpdb->query("ALTER TABLE {$wpdb->blogs} AUTO_INCREMENT=".($last+1));
+            $this->log->WriteLog('Tables of sites created after the backup are kept, next site number: '.($last+1),'warning');
+        }
     }
 
     private function rename_failed($error)

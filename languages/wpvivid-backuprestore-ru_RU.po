@@ -3341,3 +3341,12 @@ msgstr "Сайт прислал непонятный ответ. Обновит�
 
 msgid "The site is not answering at the moment. Checking the progress again…"
 msgstr "Сайт сейчас не отвечает. Проверяем ход работы ещё раз…"
+
+msgid "The backup covers the whole network: all sites, their files, users and settings. Restoring returns the whole network as well."
+msgstr "В копию входит вся сеть: все сайты, их файлы, пользователи и настройки. Восстановление тоже возвращает всю сеть целиком."
+
+msgid "This is a backup of a single site, and this WordPress is a network. The restore would erase the network sites and users, so it was not started."
+msgstr "Это копия обычного сайта, а здесь работает сеть сайтов. Восстановление стёрло бы сайты и пользователей сети, поэтому оно не запущено."
+
+msgid "This is a backup of a WordPress network, and this is a single site. Turn on the network here first, then restore the backup."
+msgstr "Это копия сети сайтов, а здесь обычный сайт. Сначала включите здесь сеть сайтов WordPress, затем восстановите копию."
